@@ -1,5 +1,12 @@
 package com.procrastilearn.app.ui.views
 
+import android.content.res.Resources
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -15,7 +22,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.Density
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toDrawable
+import com.google.common.truth.Truth.assertThat
 import com.procrastilearn.app.domain.model.AppInfo
 import com.procrastilearn.app.testing.ComponentActivityRegistrationRule
 import io.mockk.called
@@ -446,5 +456,34 @@ class AppsListTest {
         composeTestRule
             .onNodeWithText("App 49", useUnmergedTree = true)
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun `oversized bitmap icon is rasterized at display size`() {
+        val icon = createBitmap(2000, 2000).toDrawable(Resources.getSystem())
+
+        assertThat(painterSizeFor(icon)).isEqualTo(Size(90f, 90f))
+    }
+
+    @Test
+    fun `oversized non-bitmap icon is rasterized at display size`() {
+        val icon =
+            object : ColorDrawable(android.graphics.Color.RED) {
+                override fun getIntrinsicWidth() = 8000
+
+                override fun getIntrinsicHeight() = 8000
+            }
+
+        assertThat(painterSizeFor(icon)).isEqualTo(Size(90f, 90f))
+    }
+
+    private fun painterSizeFor(icon: Drawable): Size {
+        lateinit var painter: Painter
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(density = 3f)) {
+                painter = rememberDrawablePainter(icon)
+            }
+        }
+        return composeTestRule.runOnIdle { painter.intrinsicSize }
     }
 }

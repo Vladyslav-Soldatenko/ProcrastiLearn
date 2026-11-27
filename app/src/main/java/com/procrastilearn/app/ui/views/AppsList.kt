@@ -1,8 +1,5 @@
 package com.procrastilearn.app.ui.views
 
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -32,17 +29,19 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toBitmap
 import com.procrastilearn.app.R
 import com.procrastilearn.app.domain.model.AppInfo
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 
 private const val DISABLED_ROW_ALPHA = 0.6f
+private val APP_ICON_SIZE = 30.dp
 
 @Composable
 fun AppsList(
@@ -223,7 +222,7 @@ private fun AppRow(
                     Image(
                         painter = rememberDrawablePainter(drawable),
                         contentDescription = null,
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(APP_ICON_SIZE),
                     )
                 }
 
@@ -261,28 +260,10 @@ private fun AppRow(
     }
 }
 
-// Helper composable to convert Drawable to Painter
 @Composable
-fun rememberDrawablePainter(drawable: Drawable): Painter =
-    remember(drawable) {
-        drawable.toBitmap().asImageBitmap().let { BitmapPainter(it) }
+fun rememberDrawablePainter(drawable: Drawable): Painter {
+    val sizePx = with(LocalDensity.current) { APP_ICON_SIZE.roundToPx() }
+    return remember(drawable, sizePx) {
+        BitmapPainter(drawable.toBitmap(sizePx, sizePx).asImageBitmap())
     }
-
-// Extension function to convert Drawable to Bitmap
-fun Drawable.toBitmap(): Bitmap {
-    if (this is BitmapDrawable) {
-        return bitmap
-    }
-
-    val bitmap =
-        createBitmap(
-            intrinsicWidth.coerceAtLeast(1),
-            intrinsicHeight.coerceAtLeast(1),
-        )
-
-    val canvas = Canvas(bitmap)
-    setBounds(0, 0, canvas.width, canvas.height)
-    draw(canvas)
-
-    return bitmap
 }
