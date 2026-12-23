@@ -18,7 +18,7 @@ ProcrastiLearn is an Android (Kotlin + Jetpack Compose) app that turns distracti
 
 - 📱 Gate selected apps using Accessibility and overlay permissions; choose how many cards to review per gate.
 - 🧠 Practice in the Dojo, check today's available cards, and undo a rating. Study cards forward, backward, or in both directions.
-- ➕ Add words manually or request an AI translation with your OpenAI key, language pair, and editable prompts. If you're offline, you can queue a word for translation when connectivity returns. The default model is `gpt-6-luna`, which means that you can add hundreds of words for a few cents. You can enter another OpenAI model ID and choose its reasoning effort in Settings; pick "Don't send" for models that don't accept that parameter.
+- ➕ Add words manually or request an AI translation with your OpenAI key, language pair, and editable prompts. If you're offline, you can queue a word for translation when connectivity returns. The default model is `gpt-6-luna`, which means that you can add hundreds of words for a few cents. You can enter another OpenAI model ID and choose its reasoning effort in Settings; pick "Don’t send" for models that don't accept that parameter.
 - 📂 Import Anki `.apkg` decks or ProcrastiLearn JSON exports; export your vocabulary and study progress to JSON.
 - 📋 Search, reorder, edit, delete, and reset progress in the word list. Select text in another app and choose “ProcrastiLearn this” to bring it into Add Word.
 - ⚙️ Configure daily limits, study order, gate cooldown, repeated-gate interval, and a master switch for gating.

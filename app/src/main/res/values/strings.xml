@@ -286,7 +286,7 @@
     <string name="settings_openai_model_dialog_title">Enter OpenAI model ID</string>
     <string name="settings_openai_model_hint">Leave empty to use %1$s.</string>
     <string name="settings_openai_reasoning_effort_title">Reasoning effort</string>
-    <string name="settings_openai_reasoning_effort_not_sent">Don\'t send</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Don’t send</string>
     <string name="settings_openai_prompt_title">AI %1$s-&gt;%2$s prompt</string>
     <string name="settings_openai_prompt_dialog_title">Edit AI %1$s-&gt;%2$s prompt</string>
     <string name="settings_openai_prompt_default">Using default %1$s-&gt;%2$s prompt</string>

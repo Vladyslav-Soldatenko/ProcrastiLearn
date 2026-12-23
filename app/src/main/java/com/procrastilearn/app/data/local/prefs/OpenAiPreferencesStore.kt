@@ -1,5 +1,6 @@
 package com.procrastilearn.app.data.local.prefs
 
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -37,14 +38,7 @@ class OpenAiPreferencesStore
         fun readOpenAiModel(): Flow<String> = ds.data.map { p -> p[K.OPENAI_MODEL] ?: OpenAiModelDefaults.MODEL_ID }
 
         suspend fun setOpenAiModel(value: String) {
-            ds.edit { prefs ->
-                val trimmed = value.trim()
-                if (trimmed.isEmpty() || trimmed == OpenAiModelDefaults.MODEL_ID) {
-                    prefs.remove(K.OPENAI_MODEL)
-                } else {
-                    prefs[K.OPENAI_MODEL] = trimmed
-                }
-            }
+            setOverride(K.OPENAI_MODEL, value, default = OpenAiModelDefaults.MODEL_ID)
         }
 
         fun readOpenAiReasoningEffort(): Flow<AiReasoningEffort> =
@@ -70,14 +64,7 @@ class OpenAiPreferencesStore
             }
 
         suspend fun setOpenAiPrompt(value: String) {
-            ds.edit { prefs ->
-                val trimmed = value.trim()
-                if (trimmed.isEmpty() || trimmed == OpenAiPromptDefaults.translationPrompt) {
-                    prefs.remove(K.OPENAI_PROMPT)
-                } else {
-                    prefs[K.OPENAI_PROMPT] = trimmed
-                }
-            }
+            setOverride(K.OPENAI_PROMPT, value, default = OpenAiPromptDefaults.translationPrompt)
         }
 
         fun readOpenAiReversePrompt(): Flow<String> =
@@ -87,14 +74,7 @@ class OpenAiPreferencesStore
             }
 
         suspend fun setOpenAiReversePrompt(value: String) {
-            ds.edit { prefs ->
-                val trimmed = value.trim()
-                if (trimmed.isEmpty() || trimmed == OpenAiPromptDefaults.reverseTranslationPrompt) {
-                    prefs.remove(K.OPENAI_REVERSE_PROMPT)
-                } else {
-                    prefs[K.OPENAI_REVERSE_PROMPT] = trimmed
-                }
-            }
+            setOverride(K.OPENAI_REVERSE_PROMPT, value, default = OpenAiPromptDefaults.reverseTranslationPrompt)
         }
 
         fun readAiTranslationDirection(): Flow<AiTranslationDirection> =
@@ -115,5 +95,20 @@ class OpenAiPreferencesStore
 
         suspend fun setUseAiForTranslation(value: Boolean) {
             ds.edit { it[K.USE_AI_TRANSLATION] = value }
+        }
+
+        private suspend fun setOverride(
+            key: Preferences.Key<String>,
+            value: String,
+            default: String,
+        ) {
+            ds.edit { prefs ->
+                val trimmed = value.trim()
+                if (trimmed.isEmpty() || trimmed == default) {
+                    prefs.remove(key)
+                } else {
+                    prefs[key] = trimmed
+                }
+            }
         }
     }
