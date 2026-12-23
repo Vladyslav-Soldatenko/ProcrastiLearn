@@ -30,7 +30,7 @@ class HostedStudyWidget(
     private lateinit var view: View
 
     init {
-        shell("appwidget grantbind --package ${context.packageName} --user current")
+        shell("appwidget grantbind --package ${context.packageName}")
         widgetId = host.allocateAppWidgetId()
         val manager = AppWidgetManager.getInstance(context)
         val provider = ComponentName(context, StudyWidgetReceiver::class.java)
@@ -71,7 +71,7 @@ class HostedStudyWidget(
             host.deleteAppWidgetId(widgetId)
         }
         scenario.close()
-        shell("appwidget revokebind --package ${context.packageName} --user current")
+        shell("appwidget revokebind --package ${context.packageName}")
     }
 
     private fun find(text: String): TextView? = textViews(view).firstOrNull { it.text.toString() == text }
