@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.procrastilearn.app.R
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.GateTimingField
 import com.procrastilearn.app.domain.model.GateTimingValidationError
 import com.procrastilearn.app.domain.model.Language
@@ -771,6 +772,64 @@ class SettingsContentTest {
     }
 
     @Test
+    fun `openai model item shows the current model`() {
+        setContent(openAiModel = "custom-model")
+
+        composeTestRule.onNodeWithText("custom-model").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `entering an openai model id invokes callback and closes dialog`() {
+        var model: String? = null
+        setContent(onOpenAiModelChange = { model = it })
+
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_openai_model_title))
+            .performScrollTo()
+            .performClick()
+        composeTestRule.onNode(hasSetTextAction()).assertTextContains("gpt-6-luna")
+        composeTestRule.onNode(hasSetTextAction()).performTextClearance()
+        composeTestRule.onNode(hasSetTextAction()).performTextInput("custom-model")
+        composeTestRule.onNodeWithText(string(R.string.action_ok)).performClick()
+
+        assertThat(model).isEqualTo("custom-model")
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_openai_model_dialog_title))
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun `selecting a reasoning effort from the dropdown invokes callback`() {
+        var effort: AiReasoningEffort? = null
+        setContent(onOpenAiReasoningEffortChange = { effort = it })
+
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_openai_reasoning_effort_title))
+            .performScrollTo()
+            .performClick()
+        composeTestRule.onNodeWithText("high").performClick()
+
+        assertThat(effort).isEqualTo(AiReasoningEffort.HIGH)
+        composeTestRule.onNodeWithText("high").assertDoesNotExist()
+    }
+
+    @Test
+    fun `reasoning effort dropdown offers not sending the parameter`() {
+        var effort: AiReasoningEffort? = null
+        setContent(onOpenAiReasoningEffortChange = { effort = it })
+
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_openai_reasoning_effort_title))
+            .performScrollTo()
+            .performClick()
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_openai_reasoning_effort_not_sent))
+            .performClick()
+
+        assertThat(effort).isEqualTo(AiReasoningEffort.NOT_SENT)
+    }
+
+    @Test
     fun `confirming the openai prompt invokes callback`() {
         var prompt: String? = null
         setContent(onOpenAiPromptChange = { prompt = it })
@@ -817,6 +876,8 @@ class SettingsContentTest {
         pauseBackgroundAudio: Boolean = true,
         newCardOrder: NewCardOrder = NewCardOrder.SEQUENTIAL,
         openAiApiKey: String? = null,
+        openAiModel: String = "gpt-6-luna",
+        openAiReasoningEffort: AiReasoningEffort = AiReasoningEffort.LOW,
         openAiPrompt: String = "Prompt",
         openAiReversePrompt: String = "Reverse prompt",
         nativeLanguage: Language = Language.ENGLISH,
@@ -839,6 +900,8 @@ class SettingsContentTest {
         onPauseBackgroundAudioChange: (Boolean) -> Unit = {},
         onNewCardOrderChange: (NewCardOrder) -> Unit = {},
         onOpenAiApiKeyChange: (String) -> Unit = {},
+        onOpenAiModelChange: (String) -> Unit = {},
+        onOpenAiReasoningEffortChange: (AiReasoningEffort) -> Unit = {},
         onOpenAiPromptChange: (String) -> Unit = {},
         onOpenAiReversePromptChange: (String) -> Unit = {},
         onLanguagePairChange: (Language, Language) -> Unit = { _, _ -> },
@@ -887,6 +950,8 @@ class SettingsContentTest {
                     aiSettings =
                         AiSettings(
                             openAiApiKey = openAiApiKey,
+                            openAiModel = openAiModel,
+                            openAiReasoningEffort = openAiReasoningEffort,
                             openAiPrompt = openAiPrompt,
                             openAiReversePrompt = openAiReversePrompt,
                             nativeLanguage = nativeLanguage,
@@ -895,6 +960,8 @@ class SettingsContentTest {
                     aiCallbacks =
                         AiSettingsCallbacks(
                             onOpenAiApiKeyChange = onOpenAiApiKeyChange,
+                            onOpenAiModelChange = onOpenAiModelChange,
+                            onOpenAiReasoningEffortChange = onOpenAiReasoningEffortChange,
                             onOpenAiPromptChange = onOpenAiPromptChange,
                             onOpenAiReversePromptChange = onOpenAiReversePromptChange,
                             onLanguagePairChange = onLanguagePairChange,

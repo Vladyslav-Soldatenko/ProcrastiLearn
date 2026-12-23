@@ -16,10 +16,12 @@ import com.procrastilearn.app.data.local.dao.VocabularyStatsDao
 import com.procrastilearn.app.data.local.entity.VocabularyEntity
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
 import com.procrastilearn.app.data.local.prefs.LanguagePreferencesStore
+import com.procrastilearn.app.data.local.prefs.OpenAiModelDefaults
 import com.procrastilearn.app.data.local.prefs.OpenAiPreferencesStore
 import com.procrastilearn.app.data.local.prefs.OpenAiPromptDefaults
 import com.procrastilearn.app.data.local.prefs.StudyPreferencesDataStore
 import com.procrastilearn.app.data.local.prefs.TranslationPreferences
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.GateTimingChangeResult
 import com.procrastilearn.app.domain.model.GateTimingField
 import com.procrastilearn.app.domain.model.GateTimingValidationError
@@ -72,6 +74,8 @@ class SettingsViewModelTest {
     private lateinit var appContext: Context
     private lateinit var dayCountersStore: DayCountersStore
     private lateinit var openAiStore: OpenAiPreferencesStore
+    private lateinit var modelFlow: MutableStateFlow<String>
+    private lateinit var effortFlow: MutableStateFlow<AiReasoningEffort>
     private lateinit var languagePreferencesStore: LanguagePreferencesStore
     private lateinit var appPreferencesRepository: AppPreferencesRepository
     private lateinit var vocabularyDao: VocabularyDao
@@ -129,12 +133,16 @@ class SettingsViewModelTest {
         promptFlow = MutableStateFlow(OpenAiPromptDefaults.translationPrompt)
         reversePromptFlow = MutableStateFlow(OpenAiPromptDefaults.reverseTranslationPrompt)
         languagePairFlow = MutableStateFlow(null)
+        modelFlow = MutableStateFlow(OpenAiModelDefaults.MODEL_ID)
+        effortFlow = MutableStateFlow(AiReasoningEffort.DEFAULT)
 
         every { dayCountersStore.readPolicy() } returns policyFlow
         every { dayCountersStore.read() } returns countersFlow
         every { openAiStore.readOpenAiApiKey() } returns apiKeyFlow
         every { openAiStore.readOpenAiPrompt() } returns promptFlow
         every { openAiStore.readOpenAiReversePrompt() } returns reversePromptFlow
+        every { openAiStore.readOpenAiModel() } returns modelFlow
+        every { openAiStore.readOpenAiReasoningEffort() } returns effortFlow
         every { languagePreferencesStore.readLanguagePair() } returns languagePairFlow
         pauseBackgroundAudioFlow = MutableStateFlow(true)
         every { appPreferencesRepository.pauseBackgroundAudio() } returns pauseBackgroundAudioFlow
@@ -614,6 +622,48 @@ class SettingsViewModelTest {
             advanceUntilIdle()
 
             coVerify { openAiStore.setOpenAiApiKey("key") }
+        }
+
+    @Test
+    fun `ui state follows the stored model and reasoning effort`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = buildViewModel()
+
+            viewModel.uiState.test {
+                awaitItem()
+                val hydrated = awaitItem()
+                assertThat(hydrated.openAiModel).isEqualTo("gpt-6-luna")
+                assertThat(hydrated.openAiReasoningEffort).isEqualTo(AiReasoningEffort.LOW)
+
+                modelFlow.value = "custom-model"
+                assertThat(awaitItem().openAiModel).isEqualTo("custom-model")
+
+                effortFlow.value = AiReasoningEffort.NOT_SENT
+                assertThat(awaitItem().openAiReasoningEffort).isEqualTo(AiReasoningEffort.NOT_SENT)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
+    fun `onOpenAiModelChange delegates to store`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = buildViewModel()
+
+            viewModel.onOpenAiModelChange("custom-model")
+            advanceUntilIdle()
+
+            coVerify { openAiStore.setOpenAiModel("custom-model") }
+        }
+
+    @Test
+    fun `onOpenAiReasoningEffortChange delegates to store`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = buildViewModel()
+
+            viewModel.onOpenAiReasoningEffortChange(AiReasoningEffort.HIGH)
+            advanceUntilIdle()
+
+            coVerify { openAiStore.setOpenAiReasoningEffort(AiReasoningEffort.HIGH) }
         }
 
     @Test

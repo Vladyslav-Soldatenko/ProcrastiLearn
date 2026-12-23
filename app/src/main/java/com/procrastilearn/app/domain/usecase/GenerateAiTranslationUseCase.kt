@@ -67,6 +67,8 @@ class GenerateAiTranslationUseCase
                         apiKey = apiKey,
                         systemPrompt = systemPrompt,
                         userPrompt = userPrompt,
+                        model = openAiStore.readOpenAiModel().first(),
+                        reasoningEffort = openAiStore.readOpenAiReasoningEffort().first(),
                     ),
                 )
             }

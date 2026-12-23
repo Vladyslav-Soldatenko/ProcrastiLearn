@@ -41,6 +41,8 @@ fun StringInputDialog(
     singleLine: Boolean = true,
     maxLines: Int = if (singleLine) SINGLE_LINE_COUNT else MULTI_LINE_DEFAULT_COUNT,
     helperText: String? = null,
+    keyboardOptions: KeyboardOptions =
+        if (isPassword) KeyboardOptions(keyboardType = KeyboardType.Password) else KeyboardOptions.Default,
 ) {
     var textValue by remember { mutableStateOf(currentValue) }
 
@@ -49,12 +51,6 @@ fun StringInputDialog(
         title = { Text(title) },
         text = {
             Column {
-                val keyboardOptions =
-                    if (isPassword) {
-                        KeyboardOptions(keyboardType = KeyboardType.Password)
-                    } else {
-                        KeyboardOptions.Default
-                    }
                 val visualTransformation =
                     if (isPassword) {
                         PasswordVisualTransformation()

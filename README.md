@@ -18,7 +18,7 @@ ProcrastiLearn is an Android (Kotlin + Jetpack Compose) app that turns distracti
 
 - 📱 Gate selected apps using Accessibility and overlay permissions; choose how many cards to review per gate.
 - 🧠 Practice in the Dojo, check today's available cards, and undo a rating. Study cards forward, backward, or in both directions.
-- ➕ Add words manually or request an AI translation with your OpenAI key, language pair, and editable prompts. If you're offline, you can queue a word for translation when connectivity returns. Currently GPT-5.6-luna is used, which means that you can add hundreds of words for a few cents.
+- ➕ Add words manually or request an AI translation with your OpenAI key, language pair, and editable prompts. If you're offline, you can queue a word for translation when connectivity returns. The default model is `gpt-6-luna`, which means that you can add hundreds of words for a few cents. You can enter another OpenAI model ID and choose its reasoning effort in Settings; pick "Don't send" for models that don't accept that parameter.
 - 📂 Import Anki `.apkg` decks or ProcrastiLearn JSON exports; export your vocabulary and study progress to JSON.
 - 📋 Search, reorder, edit, delete, and reset progress in the word list. Select text in another app and choose “ProcrastiLearn this” to bring it into Add Word.
 - ⚙️ Configure daily limits, study order, gate cooldown, repeated-gate interval, and a master switch for gating.
@@ -36,7 +36,7 @@ Blocked apps, vocabulary, study progress, and preferences are stored on-device. 
 - UI polish, improve color scheme and UX where needed.
 - Auto-delete a word after a good streak.
 - Stop TikTok media playback (or mute it at least) during gating; other apps mostly work.
-- Let users choose GPT model or provider (e.g., via LangChain).
+- Let users choose a provider other than OpenAI (e.g., via LangChain).
 - Track progress properties and show analytics charts.
 - Use AI to analyze existing words, estimate level and suggest new vocabulary based on that info.
 - Offer an option to reset study progress when exporting a deck for sharing.

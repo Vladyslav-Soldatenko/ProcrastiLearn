@@ -197,6 +197,11 @@
     <string name="settings_openai_api_key_dialog_title">ป้อนคีย์ API ของ OpenAI</string>
     <string name="settings_openai_api_key_not_set">ยังไม่ได้ตั้งค่า</string>
     <string name="settings_openai_api_key_set">บันทึกแล้ว</string>
+    <string name="settings_openai_model_title">โมเดล OpenAI</string>
+    <string name="settings_openai_model_dialog_title">ป้อนรหัสโมเดล OpenAI</string>
+    <string name="settings_openai_model_hint">เว้นว่างไว้เพื่อใช้ %1$s</string>
+    <string name="settings_openai_reasoning_effort_title">ระดับการให้เหตุผล</string>
+    <string name="settings_openai_reasoning_effort_not_sent">ไม่ส่ง</string>
     <string name="settings_openai_prompt_title">พรอมต์ AI %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_dialog_title">แก้ไขพรอมต์ AI %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_default">กำลังใช้พรอมต์เริ่มต้น %1$s-&gt;%2$s</string>

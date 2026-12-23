@@ -191,6 +191,11 @@
     <string name="settings_openai_api_key_dialog_title">Ilagay ang OpenAI API Key</string>
     <string name="settings_openai_api_key_not_set">Hindi nakatakda</string>
     <string name="settings_openai_api_key_set">Nai-save</string>
+    <string name="settings_openai_model_title">Modelo ng OpenAI</string>
+    <string name="settings_openai_model_dialog_title">Ilagay ang model ID ng OpenAI</string>
+    <string name="settings_openai_model_hint">Iwanang blangko para gamitin ang %1$s.</string>
+    <string name="settings_openai_reasoning_effort_title">Antas ng pangangatwiran</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Huwag ipadala</string>
     <string name="settings_openai_prompt_title">AI %1$s-&gt;%2$s prompt</string>
     <string name="settings_openai_prompt_dialog_title">I-edit ang AI %1$s-&gt;%2$s prompt</string>
     <string name="settings_openai_prompt_default">Ginagamit ang default na %1$s-&gt;%2$s prompt</string>

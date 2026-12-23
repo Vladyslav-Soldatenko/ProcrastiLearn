@@ -270,6 +270,11 @@
     <string name="settings_openai_api_key_dialog_title">OpenAI APIキーを入力</string>
     <string name="settings_openai_api_key_not_set">未設定</string>
     <string name="settings_openai_api_key_set">保存済み</string>
+    <string name="settings_openai_model_title">OpenAIモデル</string>
+    <string name="settings_openai_model_dialog_title">OpenAIのモデルIDを入力</string>
+    <string name="settings_openai_model_hint">空欄にすると%1$sが使われます。</string>
+    <string name="settings_openai_reasoning_effort_title">推論の強度</string>
+    <string name="settings_openai_reasoning_effort_not_sent">送信しない</string>
     <string name="settings_openai_prompt_title">AI %1$s→%2$s プロンプト</string>
     <string name="settings_openai_prompt_dialog_title">AI %1$s→%2$s プロンプトを編集</string>
     <string name="settings_openai_prompt_default">デフォルトの%1$s→%2$sプロンプトを使用中</string>

@@ -1,5 +1,6 @@
 package com.procrastilearn.app.ui.screens.settings
 
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.GateTimingField
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.MixMode
@@ -45,6 +46,8 @@ data class StudySettingsCallbacks(
 
 data class AiSettings(
     val openAiApiKey: String?,
+    val openAiModel: String,
+    val openAiReasoningEffort: AiReasoningEffort,
     val openAiPrompt: String,
     val openAiReversePrompt: String,
     val nativeLanguage: Language,
@@ -53,6 +56,8 @@ data class AiSettings(
 
 data class AiSettingsCallbacks(
     val onOpenAiApiKeyChange: (String) -> Unit,
+    val onOpenAiModelChange: (String) -> Unit,
+    val onOpenAiReasoningEffortChange: (AiReasoningEffort) -> Unit,
     val onOpenAiPromptChange: (String) -> Unit,
     val onOpenAiReversePromptChange: (String) -> Unit,
     val onLanguagePairChange: (Language, Language) -> Unit,

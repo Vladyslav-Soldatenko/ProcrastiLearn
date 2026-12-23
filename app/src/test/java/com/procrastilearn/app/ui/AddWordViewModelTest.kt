@@ -5,10 +5,12 @@ import com.google.common.truth.Truth.assertThat
 import com.procrastilearn.app.R
 import com.procrastilearn.app.data.connectivity.NetworkConnectivityObserver
 import com.procrastilearn.app.data.local.prefs.LanguagePreferencesStore
+import com.procrastilearn.app.data.local.prefs.OpenAiModelDefaults
 import com.procrastilearn.app.data.local.prefs.OpenAiPreferencesStore
 import com.procrastilearn.app.data.local.prefs.TranslationPreferences
 import com.procrastilearn.app.data.translation.AiTranslationProvider
 import com.procrastilearn.app.data.translation.AiTranslationRequest
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.AiTranslationDirection
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.LanguagePair
@@ -112,6 +114,8 @@ class AddWordViewModelTest {
         every { openAiStore.readUseAiForTranslation() } returns useAiFlow
         every { openAiStore.readOpenAiPrompt() } returns promptFlow
         every { openAiStore.readOpenAiReversePrompt() } returns reversePromptFlow
+        every { openAiStore.readOpenAiModel() } returns MutableStateFlow(OpenAiModelDefaults.MODEL_ID)
+        every { openAiStore.readOpenAiReasoningEffort() } returns MutableStateFlow(AiReasoningEffort.DEFAULT)
         every { openAiStore.readAiTranslationDirection() } returns directionFlow
         every { languagePreferencesStore.readLanguagePair() } returns languagePairFlow
         coEvery { openAiStore.setUseAiForTranslation(any()) } just Runs

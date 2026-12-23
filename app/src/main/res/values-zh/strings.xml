@@ -245,6 +245,11 @@
     <string name="settings_openai_api_key_dialog_title">输入 OpenAI API 密钥</string>
     <string name="settings_openai_api_key_not_set">未设置</string>
     <string name="settings_openai_api_key_set">已保存</string>
+    <string name="settings_openai_model_title">OpenAI 模型</string>
+    <string name="settings_openai_model_dialog_title">输入 OpenAI 模型 ID</string>
+    <string name="settings_openai_model_hint">留空则使用 %1$s。</string>
+    <string name="settings_openai_reasoning_effort_title">推理强度</string>
+    <string name="settings_openai_reasoning_effort_not_sent">不发送</string>
     <string name="settings_openai_prompt_title">AI %1$s-&gt;%2$s 提示词</string>
     <string name="settings_openai_prompt_dialog_title">编辑 AI %1$s-&gt;%2$s 提示词</string>
     <string name="settings_openai_prompt_default">正在使用默认的 %1$s-&gt;%2$s 提示词</string>

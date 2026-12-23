@@ -201,6 +201,11 @@
     <string name="settings_openai_api_key_dialog_title">Masukkan Kunci API OpenAI</string>
     <string name="settings_openai_api_key_not_set">Belum ditetapkan</string>
     <string name="settings_openai_api_key_set">Disimpan</string>
+    <string name="settings_openai_model_title">Model OpenAI</string>
+    <string name="settings_openai_model_dialog_title">Masukkan ID model OpenAI</string>
+    <string name="settings_openai_model_hint">Biarkan kosong untuk menggunakan %1$s.</string>
+    <string name="settings_openai_reasoning_effort_title">Tahap penaakulan</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Jangan hantar</string>
     <string name="settings_openai_prompt_title">Gesaan AI %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_dialog_title">Edit gesaan AI %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_default">Menggunakan gesaan lalai %1$s-&gt;%2$s</string>

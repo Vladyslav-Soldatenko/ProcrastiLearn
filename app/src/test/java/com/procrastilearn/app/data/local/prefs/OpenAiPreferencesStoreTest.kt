@@ -2,8 +2,11 @@ package com.procrastilearn.app.data.local.prefs
 
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.AiTranslationDirection
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -22,6 +25,7 @@ class OpenAiPreferencesStoreTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
 
+    private lateinit var preferences: StudyPreferencesDataStore
     private lateinit var store: OpenAiPreferencesStore
 
     @Before
@@ -34,7 +38,8 @@ class OpenAiPreferencesStoreTest {
 
                 override fun getApplicationContext(): Context = this
             }
-        store = OpenAiPreferencesStore(StudyPreferencesDataStore(dataStoreContext))
+        preferences = StudyPreferencesDataStore(dataStoreContext)
+        store = OpenAiPreferencesStore(preferences)
     }
 
     @Test
@@ -77,4 +82,63 @@ class OpenAiPreferencesStoreTest {
             store.setUseAiForTranslation(true)
             assertThat(store.readUseAiForTranslation().first()).isTrue()
         }
+
+    @Test
+    fun modelDefaultsAndPersistsTrimmedOverride() =
+        runTest {
+            assertThat(store.readOpenAiModel().first()).isEqualTo("gpt-6-luna")
+
+            store.setOpenAiModel("  custom-model  ")
+            assertThat(store.readOpenAiModel().first()).isEqualTo("custom-model")
+        }
+
+    @Test
+    fun blankOrDefaultModelRemovesTheStoredOverride() =
+        runTest {
+            listOf("", "   ", OpenAiModelDefaults.MODEL_ID).forEach { resetValue ->
+                store.setOpenAiModel("custom-model")
+
+                store.setOpenAiModel(resetValue)
+
+                assertThat(store.readOpenAiModel().first()).isEqualTo(OpenAiModelDefaults.MODEL_ID)
+                assertThat(storedKeyNames()).doesNotContain("openai_model")
+            }
+        }
+
+    @Test
+    fun reasoningEffortDefaultsToLowAndPersistsEveryOption() =
+        runTest {
+            assertThat(store.readOpenAiReasoningEffort().first()).isEqualTo(AiReasoningEffort.LOW)
+
+            AiReasoningEffort.entries.forEach { effort ->
+                store.setOpenAiReasoningEffort(effort)
+
+                assertThat(store.readOpenAiReasoningEffort().first()).isEqualTo(effort)
+            }
+        }
+
+    @Test
+    fun selectingTheDefaultReasoningEffortRemovesTheStoredOverride() =
+        runTest {
+            store.setOpenAiReasoningEffort(AiReasoningEffort.MAX)
+
+            store.setOpenAiReasoningEffort(AiReasoningEffort.DEFAULT)
+
+            assertThat(storedKeyNames()).doesNotContain("openai_reasoning_effort")
+        }
+
+    @Test
+    fun unknownStoredReasoningEffortFallsBackToDefault() =
+        runTest {
+            preferences.ds.edit { it[stringPreferencesKey("openai_reasoning_effort")] = "REMOVED_LEVEL" }
+
+            assertThat(store.readOpenAiReasoningEffort().first()).isEqualTo(AiReasoningEffort.DEFAULT)
+        }
+
+    private suspend fun storedKeyNames(): List<String> =
+        preferences.ds.data
+            .first()
+            .asMap()
+            .keys
+            .map { it.name }
 }

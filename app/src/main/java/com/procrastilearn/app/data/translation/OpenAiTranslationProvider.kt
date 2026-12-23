@@ -2,10 +2,12 @@ package com.procrastilearn.app.data.translation
 
 import com.openai.client.OpenAIClient
 import com.openai.client.okhttp.OpenAIOkHttpClient
-import com.openai.models.ChatModel
 import com.openai.models.ReasoningEffort
+import com.openai.models.chat.completions.ChatCompletion
 import com.openai.models.chat.completions.ChatCompletionCreateParams
 import javax.inject.Inject
+
+private const val MAX_COMPLETION_TOKENS = 4000L
 
 class OpenAiTranslationProvider @Inject constructor(
     private val clientFactory: OpenAiClientFactory,
@@ -16,18 +18,25 @@ class OpenAiTranslationProvider @Inject constructor(
         val params =
             ChatCompletionCreateParams
                 .builder()
-                .model(ChatModel.GPT_5_6_LUNA)
-                .reasoningEffort(ReasoningEffort.LOW)
+                .model(request.model)
                 .addSystemMessage(request.systemPrompt)
                 .addUserMessage(request.userPrompt)
-                .maxCompletionTokens(1500)
+                .maxCompletionTokens(MAX_COMPLETION_TOKENS)
+                .apply { request.reasoningEffort.apiValue?.let { reasoningEffort(ReasoningEffort.of(it)) } }
                 .build()
 
-        val completion = client.chat().completions().create(params)
-        val text =
-            completion
+        val choice =
+            client
+                .chat()
+                .completions()
+                .create(params)
                 .choices()
                 .firstOrNull()
+        check(choice?.finishReason() != ChatCompletion.Choice.FinishReason.LENGTH) {
+            "OpenAI response was cut off at the token limit. Try a lower reasoning effort."
+        }
+        val text =
+            choice
                 ?.message()
                 ?.content()
                 ?.orElse("")
