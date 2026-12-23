@@ -10,3 +10,6 @@
     long srcPos;
     long dstPos;
 }
+
+# Glance creates widget action callbacks by class name through their no-argument constructor.
+-keep class * extends androidx.glance.appwidget.action.ActionCallback { <init>(); }

@@ -395,4 +395,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Solicitar pausa del audio en segundo plano</string>
     <string name="settings_pause_background_audio_summary">Solicita a otras apps que pausen el audio mientras se muestra una superposición de repaso. Las apps pueden seguir reproduciendo o detener el audio independientemente de este ajuste.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Repasa tus tarjetas desde la pantalla de inicio</string>
+    <string name="widget_nothing_to_review">Nada que repasar</string>
+    <string name="settings_add_widget_title">Añadir widget</string>
+    <string name="settings_add_widget_desc">Repasa tarjetas desde la pantalla de inicio</string>
 </resources>

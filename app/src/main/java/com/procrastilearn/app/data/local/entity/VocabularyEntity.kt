@@ -52,3 +52,6 @@ data class VocabularyEntity(
         fun normalizeWord(word: String): String = word.trim().lowercase()
     }
 }
+
+val VocabularyEntity.isNew: Boolean
+    get() = fsrsDueAt == 0L && backwardFsrsDueAt == 0L

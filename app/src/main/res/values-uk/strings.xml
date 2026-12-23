@@ -404,4 +404,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Запитувати призупинення фонового звуку</string>
     <string name="settings_pause_background_audio_summary">Запитує в інших програм призупинення звуку, поки показано картку для повторення. Незалежно від цього налаштування програми можуть продовжувати відтворення або зупинити звук.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Повторюйте картки прямо з головного екрана</string>
+    <string name="widget_nothing_to_review">Немає що повторювати</string>
+    <string name="settings_add_widget_title">Додати віджет</string>
+    <string name="settings_add_widget_desc">Повторюйте картки з головного екрана</string>
 </resources>

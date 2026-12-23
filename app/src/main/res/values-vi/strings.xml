@@ -375,4 +375,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Yêu cầu tạm dừng âm thanh nền</string>
     <string name="settings_pause_background_audio_summary">Yêu cầu các ứng dụng khác tạm dừng âm thanh khi lớp phủ ôn tập hiển thị. Ứng dụng có thể tiếp tục phát hoặc dừng âm thanh bất kể cài đặt này.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Ôn thẻ ghi nhớ ngay trên màn hình chính</string>
+    <string name="widget_nothing_to_review">Không có gì để ôn</string>
+    <string name="settings_add_widget_title">Thêm tiện ích</string>
+    <string name="settings_add_widget_desc">Ôn thẻ từ màn hình chính</string>
 </resources>

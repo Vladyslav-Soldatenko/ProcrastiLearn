@@ -387,4 +387,10 @@
     <string name="overlay_next_card_load_error">Could not load the next card.</string>
     <string name="overlay_next_card_retry">Retry</string>
     <string name="overlay_next_card_loading">Loading next card…</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Review your flashcards right from the home screen</string>
+    <string name="widget_nothing_to_review">Nothing to review</string>
+    <string name="settings_add_widget_title">Add widget</string>
+    <string name="settings_add_widget_desc">Review cards from your home screen</string>
 </resources>

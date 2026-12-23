@@ -377,4 +377,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Meminta audio latar belakang dijeda</string>
     <string name="settings_pause_background_audio_summary">Meminta aplikasi lain menjeda audio saat hamparan ulasan ditampilkan. Aplikasi dapat terus memutar atau menghentikan audio terlepas dari setelan ini.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Ulas kartu flash Anda langsung dari layar utama</string>
+    <string name="widget_nothing_to_review">Tidak ada yang perlu diulas</string>
+    <string name="settings_add_widget_title">Tambahkan widget</string>
+    <string name="settings_add_widget_desc">Ulas kartu dari layar utama</string>
 </resources>

@@ -98,6 +98,23 @@ class SettingsContentTest {
     }
 
     @Test
+    fun `add widget is hidden when the launcher cannot pin widgets`() {
+        setContent()
+
+        composeTestRule.onNodeWithText(string(R.string.settings_add_widget_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `add widget asks to pin the widget`() {
+        var clicks = 0
+        setContent(onAddWidgetClick = { clicks++ })
+
+        composeTestRule.onNodeWithText(string(R.string.settings_add_widget_title)).performScrollTo().performClick()
+
+        assertThat(clicks).isEqualTo(1)
+    }
+
+    @Test
     fun `import option selection triggers callback`() {
         var selectedOptionId: String? = null
         setContent(onImportOptionSelect = { selectedOptionId = it.id })
@@ -906,6 +923,7 @@ class SettingsContentTest {
         onOpenAiReversePromptChange: (String) -> Unit = {},
         onLanguagePairChange: (Language, Language) -> Unit = { _, _ -> },
         onExportClick: () -> Unit = {},
+        onAddWidgetClick: (() -> Unit)? = null,
         importOptions: List<VocabularyImportOption> = listOf(defaultImportOption),
         onImportOptionSelect: (VocabularyImportOption) -> Unit = {},
     ) {
@@ -969,6 +987,7 @@ class SettingsContentTest {
                     onOverlayClick = onOverlayClick,
                     onA11yClick = onA11yClick,
                     onExportClick = onExportClick,
+                    onAddWidgetClick = onAddWidgetClick,
                     importOptions = importOptions.toImmutableList(),
                     onImportOptionSelect = onImportOptionSelect,
                 )

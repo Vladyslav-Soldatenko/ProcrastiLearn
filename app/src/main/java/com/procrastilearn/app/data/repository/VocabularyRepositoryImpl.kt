@@ -1,15 +1,19 @@
 package com.procrastilearn.app.data.repository
 
 import androidx.room.withTransaction
+import com.procrastilearn.app.data.counter.newRemaining
+import com.procrastilearn.app.data.counter.reviewRemaining
 import com.procrastilearn.app.data.local.dao.MAX_SQLITE_BIND_ARGS
 import com.procrastilearn.app.data.local.dao.VocabularyFsrsStateRestore
 import com.procrastilearn.app.data.local.database.AppDatabase
 import com.procrastilearn.app.data.local.entity.UndoSnapshotEntity
 import com.procrastilearn.app.data.local.entity.VocabularyEntity
+import com.procrastilearn.app.data.local.entity.isNew
 import com.procrastilearn.app.data.local.mapper.toDomain
 import com.procrastilearn.app.data.local.mapper.toEntity
 import com.procrastilearn.app.data.local.mapper.toFsrsState
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
+import com.procrastilearn.app.domain.model.CardSnapshot
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
 import com.procrastilearn.app.domain.model.StudyDirection
@@ -195,104 +199,162 @@ class VocabularyRepositoryImpl
         override fun observeBackwardOnlySkippedCount(): Flow<Int> =
             vocabularyStatsDao.observeBackwardOnlySkippedCount(System.currentTimeMillis())
 
-        // FSRS scheduling + undo-snapshot + bidirectional-seed steps are one atomic review
-        // transaction; splitting risks desyncing the snapshot from the scheduling state it
-        // must be able to restore.
-        @Suppress("LongMethod", "CognitiveComplexMethod")
         override suspend fun reviewVocabularyItem(
             id: Long,
             rating: Rating,
             direction: StudyDirection,
         ): Unit =
             withContext(io) {
+                reviewMutex.withLock { applyReview(id, rating, direction) }
+            }
+
+        override suspend fun snapshotCard(
+            id: Long,
+            direction: StudyDirection,
+        ): CardSnapshot? =
+            withContext(io) {
+                vocabularyDao.getVocabularyById(id)?.snapshot(direction)
+            }
+
+        override suspend fun findIfStillReviewable(snapshot: CardSnapshot): VocabularyItem? =
+            withContext(io) {
+                ensureDay()
+                reviewableEntity(snapshot)?.toDomain(snapshot.direction)
+            }
+
+        override suspend fun reviewIfUnchanged(
+            snapshot: CardSnapshot,
+            rating: Rating,
+        ): Boolean =
+            withContext(io) {
                 reviewMutex.withLock {
-                    val entity =
-                        vocabularyDao.getVocabularyById(id)
-                            ?: throw IllegalArgumentException("Vocabulary $id not found")
-
-                    val wasRowNew = entity.fsrsDueAt == 0L && entity.backwardFsrsDueAt == 0L
-
-                    val cardJsonBefore =
-                        if (direction == StudyDirection.FORWARD) entity.fsrsCardJson else entity.backwardFsrsCardJson
-                    val card =
-                        if (cardJsonBefore.isBlank()) {
-                            Card.builder().build()
-                        } else {
-                            Card.fromJson(cardJsonBefore)
-                        }
-
-                    val maximumIntervalDays = prefs.readPolicy().first().maximumIntervalDays
-                    val result = schedulerFactory.forMaximumInterval(maximumIntervalDays).reviewCard(card, rating)
-                    val updatedCard = result.card()
-                    val log = result.reviewLog()
-
-                    val reviewedAt = log.reviewDatetime().toEpochMilli()
-                    val nextDue = updatedCard.getDue().toEpochMilli()
-
-                    val wasCorrect = rating != Rating.AGAIN
-
-                    // Only ever seed the other direction on a row's first-ever exposure, and
-                    // only when the card is flagged bidirectional.
-                    val shouldSeedOther = wasRowNew && entity.bidirectional
-                    val seedDueAt = reviewedAt + BACKWARD_SEED_BUFFER_MILLIS
-
-                    val counters = prefs.read().first()
-                    val snapshot =
-                        UndoSnapshotEntity(
-                            vocabId = id,
-                            createdAt = System.currentTimeMillis(),
-                            snapshotDay = todayStamp(),
-                            ratingName = rating.name,
-                            direction = direction.name,
-                            fsrsCardJson = entity.fsrsCardJson,
-                            fsrsDueAt = entity.fsrsDueAt,
-                            lastShownAt = entity.lastShownAt,
-                            correctCount = entity.correctCount,
-                            incorrectCount = entity.incorrectCount,
-                            backwardFsrsCardJson = entity.backwardFsrsCardJson,
-                            backwardFsrsDueAt = entity.backwardFsrsDueAt,
-                            backwardCorrectCount = entity.backwardCorrectCount,
-                            backwardIncorrectCount = entity.backwardIncorrectCount,
-                            newShown = counters.newShown,
-                            reviewShown = counters.reviewShown,
-                            reviewsSinceLastNew = counters.reviewsSinceLastNew,
-                        )
-
-                    appDatabase.withTransaction {
-                        when (direction) {
-                            StudyDirection.FORWARD ->
-                                vocabularyReviewDao.applyFsrsReview(
-                                    id = id,
-                                    cardJson = updatedCard.toJson(),
-                                    dueAt = nextDue,
-                                    reviewedAt = reviewedAt,
-                                    wasCorrect = wasCorrect,
-                                    seedOtherDirection = shouldSeedOther,
-                                    seedDueAt = seedDueAt,
-                                )
-                            StudyDirection.BACKWARD ->
-                                vocabularyReviewDao.applyBackwardFsrsReview(
-                                    id = id,
-                                    cardJson = updatedCard.toJson(),
-                                    dueAt = nextDue,
-                                    reviewedAt = reviewedAt,
-                                    wasCorrect = wasCorrect,
-                                    seedOtherDirection = shouldSeedOther,
-                                    seedDueAt = seedDueAt,
-                                )
-                        }
-                        undoSnapshotDao.insert(snapshot)
-                        undoSnapshotDao.trimToLast(UNDO_STACK_CAP)
-                    }
-
-                    // IMPORTANT: Clear current item after review to force new item on next call
-                    currentItem.value = null
-                    // Update day counters based on whether the *row* was new at display time,
-                    // regardless of which direction was rated - a row only ever consumes a
-                    // new-slot once, on its first-ever exposure in either direction.
-                    if (wasRowNew) prefs.markNewShown() else prefs.markReviewShown()
+                    ensureDay()
+                    if (reviewableEntity(snapshot) == null) return@withLock false
+                    applyReview(snapshot.vocabularyId, rating, snapshot.direction)
+                    true
                 }
             }
+
+        private suspend fun reviewableEntity(snapshot: CardSnapshot): VocabularyEntity? {
+            val entity = vocabularyDao.getVocabularyById(snapshot.vocabularyId) ?: return null
+            if (entity.snapshot(snapshot.direction) != snapshot) return null
+
+            val counters = prefs.read().first()
+            val policy = prefs.readPolicy().first()
+            val directionAllowed =
+                when (snapshot.direction) {
+                    StudyDirection.FORWARD -> policy.studyDirectionMode.includesForward
+                    StudyDirection.BACKWARD -> policy.studyDirectionMode.includesBackward && entity.bidirectional
+                }
+            val withinLimits =
+                if (entity.isNew) {
+                    counters.newRemaining(policy) > 0
+                } else {
+                    counters.reviewRemaining(policy) > 0 && snapshot.dueAt in 1..System.currentTimeMillis()
+                }
+            return entity.takeIf { directionAllowed && withinLimits }
+        }
+
+        private fun VocabularyEntity.snapshot(direction: StudyDirection): CardSnapshot =
+            when (direction) {
+                StudyDirection.FORWARD -> CardSnapshot(id, direction, fsrsCardJson, fsrsDueAt)
+                StudyDirection.BACKWARD -> CardSnapshot(id, direction, backwardFsrsCardJson, backwardFsrsDueAt)
+            }
+
+        // FSRS scheduling + undo-snapshot + bidirectional-seed steps are one atomic review
+        // transaction; splitting risks desyncing the snapshot from the scheduling state it
+        // must be able to restore.
+        @Suppress("LongMethod", "CognitiveComplexMethod")
+        private suspend fun applyReview(
+            id: Long,
+            rating: Rating,
+            direction: StudyDirection,
+        ) {
+            val entity =
+                vocabularyDao.getVocabularyById(id)
+                    ?: throw IllegalArgumentException("Vocabulary $id not found")
+
+            val wasRowNew = entity.isNew
+
+            val cardJsonBefore = entity.snapshot(direction).fsrsCardJson
+            val card =
+                if (cardJsonBefore.isBlank()) {
+                    Card.builder().build()
+                } else {
+                    Card.fromJson(cardJsonBefore)
+                }
+
+            val maximumIntervalDays = prefs.readPolicy().first().maximumIntervalDays
+            val result = schedulerFactory.forMaximumInterval(maximumIntervalDays).reviewCard(card, rating)
+            val updatedCard = result.card()
+            val log = result.reviewLog()
+
+            val reviewedAt = log.reviewDatetime().toEpochMilli()
+            val nextDue = updatedCard.getDue().toEpochMilli()
+
+            val wasCorrect = rating != Rating.AGAIN
+
+            // Only ever seed the other direction on a row's first-ever exposure, and
+            // only when the card is flagged bidirectional.
+            val shouldSeedOther = wasRowNew && entity.bidirectional
+            val seedDueAt = reviewedAt + BACKWARD_SEED_BUFFER_MILLIS
+
+            val counters = prefs.read().first()
+            val snapshot =
+                UndoSnapshotEntity(
+                    vocabId = id,
+                    createdAt = System.currentTimeMillis(),
+                    snapshotDay = todayStamp(),
+                    ratingName = rating.name,
+                    direction = direction.name,
+                    fsrsCardJson = entity.fsrsCardJson,
+                    fsrsDueAt = entity.fsrsDueAt,
+                    lastShownAt = entity.lastShownAt,
+                    correctCount = entity.correctCount,
+                    incorrectCount = entity.incorrectCount,
+                    backwardFsrsCardJson = entity.backwardFsrsCardJson,
+                    backwardFsrsDueAt = entity.backwardFsrsDueAt,
+                    backwardCorrectCount = entity.backwardCorrectCount,
+                    backwardIncorrectCount = entity.backwardIncorrectCount,
+                    newShown = counters.newShown,
+                    reviewShown = counters.reviewShown,
+                    reviewsSinceLastNew = counters.reviewsSinceLastNew,
+                )
+
+            appDatabase.withTransaction {
+                when (direction) {
+                    StudyDirection.FORWARD ->
+                        vocabularyReviewDao.applyFsrsReview(
+                            id = id,
+                            cardJson = updatedCard.toJson(),
+                            dueAt = nextDue,
+                            reviewedAt = reviewedAt,
+                            wasCorrect = wasCorrect,
+                            seedOtherDirection = shouldSeedOther,
+                            seedDueAt = seedDueAt,
+                        )
+                    StudyDirection.BACKWARD ->
+                        vocabularyReviewDao.applyBackwardFsrsReview(
+                            id = id,
+                            cardJson = updatedCard.toJson(),
+                            dueAt = nextDue,
+                            reviewedAt = reviewedAt,
+                            wasCorrect = wasCorrect,
+                            seedOtherDirection = shouldSeedOther,
+                            seedDueAt = seedDueAt,
+                        )
+                }
+                undoSnapshotDao.insert(snapshot)
+                undoSnapshotDao.trimToLast(UNDO_STACK_CAP)
+            }
+
+            // IMPORTANT: Clear current item after review to force new item on next call
+            currentItem.value = null
+            // Update day counters based on whether the *row* was new at display time,
+            // regardless of which direction was rated - a row only ever consumes a
+            // new-slot once, on its first-ever exposure in either direction.
+            if (wasRowNew) prefs.markNewShown() else prefs.markReviewShown()
+        }
 
         override suspend fun undoLastRating(): UndoResult? =
             withContext(io) {
@@ -345,9 +407,8 @@ class VocabularyRepositoryImpl
 
                 val totalNew = vocabularyStatsDao.countNewTotal(requireBidirectional = backwardOnlyMode)
 
-                val newRemaining =
-                    (policy.newPerDay + counters.extraNewToday - counters.newShown).coerceAtLeast(0)
-                val reviewRemaining = (policy.reviewPerDay - counters.reviewShown).coerceAtLeast(0)
+                val newRemaining = counters.newRemaining(policy)
+                val reviewRemaining = counters.reviewRemaining(policy)
 
                 // 1) Check due reviews (incl. learning due now via FSRS dueAt)
                 val dueCount =
@@ -410,9 +471,8 @@ class VocabularyRepositoryImpl
                 val backwardOnlyMode = policy.studyDirectionMode.isBackwardOnly
 
                 val totalNew = vocabularyStatsDao.countNewTotal(requireBidirectional = backwardOnlyMode)
-                val newRemaining =
-                    (policy.newPerDay + counters.extraNewToday - counters.newShown).coerceAtLeast(0)
-                val reviewRemaining = (policy.reviewPerDay - counters.reviewShown).coerceAtLeast(0)
+                val newRemaining = counters.newRemaining(policy)
+                val reviewRemaining = counters.reviewRemaining(policy)
 
                 // Check if there are due reviews
                 val dueCount =

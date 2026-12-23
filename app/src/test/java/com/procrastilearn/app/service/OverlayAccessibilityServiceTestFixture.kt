@@ -18,6 +18,7 @@ import com.procrastilearn.app.overlay.GateCompletion
 import com.procrastilearn.app.overlay.OverlayViewModel
 import com.procrastilearn.app.utils.MainDispatcherRule
 import com.procrastilearn.app.utils.ServiceLifecycleOwner
+import com.procrastilearn.app.widget.StudyWidgetController
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -47,6 +48,7 @@ abstract class OverlayAccessibilityServiceTestFixture {
     protected val getSaveDifficultyRatingUseCase = mockk<SaveDifficultyRatingUseCase>()
     protected val dayCountersStore = mockk<DayCountersStore>()
     protected val windowManager = mockk<WindowManager>(relaxed = true)
+    protected val studyWidgetController = mockk<StudyWidgetController>(relaxed = true)
 
     protected val blockedAppsFlow = MutableStateFlow<Set<String>>(emptySet())
     protected val enabledFlow = MutableStateFlow(true)
@@ -79,6 +81,7 @@ abstract class OverlayAccessibilityServiceTestFixture {
         service.getSaveDifficultyRatingUseCase = getSaveDifficultyRatingUseCase
         service.dayCountersStore = dayCountersStore
         service.ownActivityForegroundStore = ownActivityForegroundStore
+        service.studyWidgetController = studyWidgetController
     }
 
     protected fun connectService() {

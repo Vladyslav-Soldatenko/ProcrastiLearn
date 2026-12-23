@@ -3,13 +3,13 @@ package com.procrastilearn.app.data.local.mapper
 import com.procrastilearn.app.data.local.entity.UndoSnapshotEntity
 import com.procrastilearn.app.data.local.entity.VocabularyEntity
 import com.procrastilearn.app.data.local.entity.VocabularyFsrsState
+import com.procrastilearn.app.data.local.entity.isNew
 import com.procrastilearn.app.domain.model.StudyDirection
 import com.procrastilearn.app.domain.model.VocabularyExportItem
 import com.procrastilearn.app.domain.model.VocabularyItem
 
-fun VocabularyEntity.toDomain(direction: StudyDirection = StudyDirection.FORWARD): VocabularyItem {
-    val isNew = fsrsDueAt == 0L && backwardFsrsDueAt == 0L
-    return when (direction) {
+fun VocabularyEntity.toDomain(direction: StudyDirection = StudyDirection.FORWARD): VocabularyItem =
+    when (direction) {
         StudyDirection.FORWARD ->
             VocabularyItem(
                 id = id,
@@ -35,7 +35,6 @@ fun VocabularyEntity.toDomain(direction: StudyDirection = StudyDirection.FORWARD
                 position = position,
             )
     }
-}
 
 fun VocabularyItem.toEntity(
     fsrsCardJson: String = "",

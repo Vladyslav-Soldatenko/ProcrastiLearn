@@ -7,6 +7,12 @@
     <!-- To detect when the device is offline so
          AI-translated word additions can be queued and retried once connectivity returns. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Required by WorkManager, which Jetpack Glance uses to render the home-screen widget:
+         keeping the CPU awake while a redraw runs, restoring its work queue after a reboot,
+         and its (unused by this app) foreground-work support. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -58,6 +64,18 @@
             </intent-filter>
         </activity>
 
+
+        <receiver
+            android:name=".widget.StudyWidgetReceiver"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/study_widget_info" />
+        </receiver>
 
         <service
             android:name=".service.OverlayAccessibilityService"

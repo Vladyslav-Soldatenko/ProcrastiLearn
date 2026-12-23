@@ -47,7 +47,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.procrastilearn.app.R
 import com.procrastilearn.app.overlay.OverlayUiState
+import com.procrastilearn.app.overlay.theme.NEW_BADGE_TEXT
 import com.procrastilearn.app.overlay.theme.OverlayThemeTokens
+import com.procrastilearn.app.overlay.theme.RatingStyle
 import com.procrastilearn.app.utils.isLandscapeOrientation
 import io.github.openspacedrepetition.Rating
 
@@ -162,7 +164,7 @@ private fun LearningCardTitle(state: OverlayUiState) {
         )
         if (state.vocabularyItem?.isNew == true) {
             Text(
-                text = "NEW",
+                text = NEW_BADGE_TEXT,
                 color = OverlayThemeTokens.colors.newBadgeColor,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -371,33 +373,11 @@ private fun DifficultyButtons(
     modifier: Modifier = Modifier,
 ) {
     val isLandscape = isLandscapeOrientation()
+    val colors = OverlayThemeTokens.colors
     val specs =
-        listOf(
-            DifficultySpec(
-                stringResource(R.string.rating_again),
-                OverlayThemeTokens.colors.difficultyAgainContainer,
-                OverlayThemeTokens.colors.difficultyAgainContent,
-                Rating.AGAIN,
-            ),
-            DifficultySpec(
-                stringResource(R.string.rating_hard),
-                OverlayThemeTokens.colors.difficultyHardContainer,
-                OverlayThemeTokens.colors.difficultyHardContent,
-                Rating.HARD,
-            ),
-            DifficultySpec(
-                stringResource(R.string.rating_good),
-                OverlayThemeTokens.colors.difficultyGoodContainer,
-                OverlayThemeTokens.colors.difficultyGoodContent,
-                Rating.GOOD,
-            ),
-            DifficultySpec(
-                stringResource(R.string.rating_easy),
-                OverlayThemeTokens.colors.difficultyEasyContainer,
-                OverlayThemeTokens.colors.difficultyEasyContent,
-                Rating.EASY,
-            ),
-        )
+        RatingStyle.entries.map {
+            DifficultySpec(stringResource(it.label), it.container(colors), it.content(colors), it.rating)
+        }
 
     if (isLandscape) {
         Row(

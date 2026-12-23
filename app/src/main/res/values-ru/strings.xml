@@ -390,4 +390,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Запрашивать приостановку фонового звука</string>
     <string name="settings_pause_background_audio_summary">Запрашивает у других приложений приостановку звука, пока показана карточка для повторения. Независимо от этой настройки приложения могут продолжать воспроизведение или остановить звук.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Повторяйте карточки прямо с главного экрана</string>
+    <string name="widget_nothing_to_review">Нечего повторять</string>
+    <string name="settings_add_widget_title">Добавить виджет</string>
+    <string name="settings_add_widget_desc">Повторяйте карточки с главного экрана</string>
 </resources>

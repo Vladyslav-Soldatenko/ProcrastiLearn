@@ -58,7 +58,7 @@ private val LocalOverlayColors =
     }
 
 // Dark theme: exactly the original overlay colors
-private val OverlayDarkColors =
+internal val OverlayDarkColors =
     OverlayColors(
         backgroundGradientStart = Color(0xFF0F172A),
         backgroundGradientEnd = Color(0xFF111827),
@@ -83,7 +83,7 @@ private val OverlayDarkColors =
     )
 
 // Light theme: chosen to be readable and harmonious
-private val OverlayLightColors =
+internal val OverlayLightColors =
     OverlayColors(
         backgroundGradientStart = Color(0xFFF7FAFC),
         backgroundGradientEnd = Color(0xFFEFF4FA),

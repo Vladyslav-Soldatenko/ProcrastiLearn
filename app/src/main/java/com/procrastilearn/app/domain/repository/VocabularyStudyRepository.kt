@@ -1,5 +1,6 @@
 package com.procrastilearn.app.domain.repository
 
+import com.procrastilearn.app.domain.model.CardSnapshot
 import com.procrastilearn.app.domain.model.StudyDirection
 import com.procrastilearn.app.domain.model.UndoResult
 import com.procrastilearn.app.domain.model.VocabularyItem
@@ -16,6 +17,18 @@ interface VocabularyStudyRepository {
         rating: Rating,
         direction: StudyDirection = StudyDirection.FORWARD,
     )
+
+    suspend fun snapshotCard(
+        id: Long,
+        direction: StudyDirection,
+    ): CardSnapshot?
+
+    suspend fun findIfStillReviewable(snapshot: CardSnapshot): VocabularyItem?
+
+    suspend fun reviewIfUnchanged(
+        snapshot: CardSnapshot,
+        rating: Rating,
+    ): Boolean
 
     suspend fun undoLastRating(): UndoResult?
 

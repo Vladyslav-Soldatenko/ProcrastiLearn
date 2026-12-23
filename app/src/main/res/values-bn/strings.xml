@@ -304,4 +304,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">পেছনের অডিও থামানোর অনুরোধ</string>
     <string name="settings_pause_background_audio_summary">রিভিউ ওভারলে দেখানোর সময় অন্য অ্যাপকে অডিও থামাতে অনুরোধ করে। এই সেটিং নির্বিশেষে অ্যাপ অডিও চালিয়ে যেতে বা বন্ধ করতে পারে।</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">হোম স্ক্রিন থেকেই আপনার ফ্ল্যাশকার্ড রিভিউ করুন</string>
+    <string name="widget_nothing_to_review">রিভিউ করার কিছু নেই</string>
+    <string name="settings_add_widget_title">উইজেট যোগ করুন</string>
+    <string name="settings_add_widget_desc">হোম স্ক্রিন থেকে কার্ড রিভিউ করুন</string>
 </resources>

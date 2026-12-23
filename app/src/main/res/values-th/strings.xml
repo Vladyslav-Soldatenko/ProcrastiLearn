@@ -290,4 +290,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">ขอให้หยุดเสียงเบื้องหลังชั่วคราว</string>
     <string name="settings_pause_background_audio_summary">ขอให้แอปอื่นหยุดเสียงชั่วคราวขณะกำลังแสดงหน้าทบทวน แอปอาจเล่นต่อหรือหยุดเสียงได้ ไม่ว่าการตั้งค่านี้จะเป็นอย่างไร</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">ทบทวนแฟลชการ์ดได้จากหน้าจอหลัก</string>
+    <string name="widget_nothing_to_review">ไม่มีรายการที่ต้องทบทวน</string>
+    <string name="settings_add_widget_title">เพิ่มวิดเจ็ต</string>
+    <string name="settings_add_widget_desc">ทบทวนการ์ดจากหน้าจอหลัก</string>
 </resources>

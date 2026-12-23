@@ -386,4 +386,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Arka plan sesini duraklatmayı iste</string>
     <string name="settings_pause_background_audio_summary">Tekrar katmanı gösterilirken diğer uygulamalardan sesi duraklatmasını ister. Uygulamalar bu ayardan bağımsız olarak sesi çalmaya devam edebilir veya durdurabilir.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Bilgi kartlarınızı doğrudan ana ekrandan tekrar edin</string>
+    <string name="widget_nothing_to_review">Tekrar edilecek bir şey yok</string>
+    <string name="settings_add_widget_title">Widget ekle</string>
+    <string name="settings_add_widget_desc">Kartları ana ekrandan tekrar edin</string>
 </resources>

@@ -16,6 +16,8 @@ import com.procrastilearn.app.domain.repository.AppPreferencesRepository
 import com.procrastilearn.app.domain.repository.PendingWordRepository
 import com.procrastilearn.app.domain.repository.VocabularyCatalogRepository
 import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
+import com.procrastilearn.app.widget.GlanceStudyWidgetSurface
+import com.procrastilearn.app.widget.StudyWidgetSurface
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -56,6 +58,9 @@ abstract class AppModule {
     @Binds
     @Singleton
     abstract fun bindTimeTicker(impl: RealTimeTicker): TimeTicker
+
+    @Binds
+    abstract fun bindStudyWidgetSurface(impl: GlanceStudyWidgetSurface): StudyWidgetSurface
 
     @Binds
     @IntoSet
