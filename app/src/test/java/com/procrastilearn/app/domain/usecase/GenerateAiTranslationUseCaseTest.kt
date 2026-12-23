@@ -7,6 +7,7 @@ import com.procrastilearn.app.data.local.prefs.OpenAiPromptDefaults
 import com.procrastilearn.app.data.local.prefs.TranslationPreferences
 import com.procrastilearn.app.data.translation.AiTranslationProvider
 import com.procrastilearn.app.data.translation.AiTranslationRequest
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.AiTranslationDirection
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.LanguagePair
@@ -33,6 +34,8 @@ class GenerateAiTranslationUseCaseTest {
         every { openAiStore.readOpenAiApiKey() } returns flowOf("abc")
         every { openAiStore.readOpenAiPrompt() } returns flowOf("forward prompt")
         every { openAiStore.readOpenAiReversePrompt() } returns flowOf("reverse prompt")
+        every { openAiStore.readOpenAiModel() } returns flowOf("stored-model")
+        every { openAiStore.readOpenAiReasoningEffort() } returns flowOf(AiReasoningEffort.HIGH)
         every { languagePreferencesStore.readLanguagePair() } returns
             flowOf(LanguagePair(Language.SPANISH, Language.FRENCH))
         useCase =
@@ -55,6 +58,16 @@ class GenerateAiTranslationUseCaseTest {
             assertThat(request.apiKey).isEqualTo("abc")
             assertThat(request.systemPrompt).isEqualTo("forward prompt")
             assertThat(request.userPrompt).contains("HEADWORD: \"maison\"")
+        }
+
+    @Test
+    fun `invoke passes the stored model and reasoning effort to the provider`() =
+        runTest {
+            useCase("maison", AiTranslationDirection.TARGET_TO_NATIVE)
+
+            val request = provider.requests.single()
+            assertThat(request.model).isEqualTo("stored-model")
+            assertThat(request.reasoningEffort).isEqualTo(AiReasoningEffort.HIGH)
         }
 
     @Test

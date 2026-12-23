@@ -203,6 +203,11 @@
     <string name="settings_openai_api_key_dialog_title">OpenAI API কী লিখুন</string>
     <string name="settings_openai_api_key_not_set">সেট করা নেই</string>
     <string name="settings_openai_api_key_set">সংরক্ষিত</string>
+    <string name="settings_openai_model_title">OpenAI মডেল</string>
+    <string name="settings_openai_model_dialog_title">OpenAI মডেল আইডি লিখুন</string>
+    <string name="settings_openai_model_hint">%1$s ব্যবহার করতে খালি রাখুন।</string>
+    <string name="settings_openai_reasoning_effort_title">যুক্তি বিশ্লেষণের মাত্রা</string>
+    <string name="settings_openai_reasoning_effort_not_sent">পাঠাবেন না</string>
     <string name="settings_openai_prompt_title">AI %1$s-&gt;%2$s প্রম্পট</string>
     <string name="settings_openai_prompt_dialog_title">AI %1$s-&gt;%2$s প্রম্পট সম্পাদনা করুন</string>
     <string name="settings_openai_prompt_default">ডিফল্ট %1$s-&gt;%2$s প্রম্পট ব্যবহার করা হচ্ছে</string>

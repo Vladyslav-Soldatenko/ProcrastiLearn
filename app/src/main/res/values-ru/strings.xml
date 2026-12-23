@@ -221,6 +221,11 @@
         <string name="settings_openai_api_key_dialog_title">Введите ключ OpenAI API</string>
         <string name="settings_openai_api_key_not_set">Не задан</string>
         <string name="settings_openai_api_key_set">Сохранён</string>
+        <string name="settings_openai_model_title">Модель OpenAI</string>
+        <string name="settings_openai_model_dialog_title">Введите ID модели OpenAI</string>
+        <string name="settings_openai_model_hint">Оставьте пустым, чтобы использовать %1$s.</string>
+        <string name="settings_openai_reasoning_effort_title">Уровень рассуждений</string>
+        <string name="settings_openai_reasoning_effort_not_sent">Не отправлять</string>
         <string name="settings_openai_prompt_title">Промпт AI %1$s-&gt;%2$s</string>
         <string name="settings_openai_prompt_dialog_title">Измените промпт AI %1$s-&gt;%2$s</string>
         <string name="settings_openai_prompt_default">Используется промпт %1$s-&gt;%2$s по умолчанию</string>

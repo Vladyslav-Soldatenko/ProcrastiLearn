@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -41,6 +43,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.procrastilearn.app.R
 import com.procrastilearn.app.data.export.VocabularyImportFailureReason
 import com.procrastilearn.app.data.export.VocabularyImportResult
+import com.procrastilearn.app.data.local.prefs.OpenAiModelDefaults
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.MAX_MAXIMUM_INTERVAL_DAYS
 import com.procrastilearn.app.domain.model.MIN_MAXIMUM_INTERVAL_DAYS
@@ -68,7 +72,9 @@ import com.procrastilearn.app.ui.screens.settings.components.NewCardOrderSetting
 import com.procrastilearn.app.ui.screens.settings.components.NewPerDaySettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.NumberInputDialog
 import com.procrastilearn.app.ui.screens.settings.components.OpenAiApiKeySettingsItem
+import com.procrastilearn.app.ui.screens.settings.components.OpenAiModelSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.OpenAiPromptSettingsItem
+import com.procrastilearn.app.ui.screens.settings.components.OpenAiReasoningEffortSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.OpenAiReversePromptSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.OverlayPermissionItem
 import com.procrastilearn.app.ui.screens.settings.components.PauseBackgroundAudioSettingsItem
@@ -120,6 +126,8 @@ sealed interface DialogState {
     object AboutUs : DialogState
 
     object OpenAiApiKey : DialogState
+
+    object OpenAiModel : DialogState
 
     object OpenAiPrompt : DialogState
 
@@ -235,6 +243,8 @@ fun SettingsScreen(
             aiSettings =
                 AiSettings(
                     openAiApiKey = state.openAiApiKey,
+                    openAiModel = state.openAiModel,
+                    openAiReasoningEffort = state.openAiReasoningEffort,
                     openAiPrompt = state.openAiPrompt,
                     openAiReversePrompt = state.openAiReversePrompt,
                     nativeLanguage = state.nativeLanguage,
@@ -243,6 +253,8 @@ fun SettingsScreen(
             aiCallbacks =
                 AiSettingsCallbacks(
                     onOpenAiApiKeyChange = viewModel::onOpenAiApiKeyChange,
+                    onOpenAiModelChange = viewModel::onOpenAiModelChange,
+                    onOpenAiReasoningEffortChange = viewModel::onOpenAiReasoningEffortChange,
                     onOpenAiPromptChange = viewModel::onOpenAiPromptChange,
                     onOpenAiReversePromptChange = viewModel::onOpenAiReversePromptChange,
                     onLanguagePairChange = viewModel::onLanguagePairChange,
@@ -425,6 +437,14 @@ internal fun SettingsContent(
             OpenAiApiKeySettingsItem(
                 apiKey = openAiApiKey,
                 onClick = { dialogState = DialogState.OpenAiApiKey },
+            )
+            OpenAiModelSettingsItem(
+                model = aiSettings.openAiModel,
+                onClick = { dialogState = DialogState.OpenAiModel },
+            )
+            OpenAiReasoningEffortSettingsItem(
+                effort = aiSettings.openAiReasoningEffort,
+                onEffortSelect = aiCallbacks.onOpenAiReasoningEffortChange,
             )
             OpenAiPromptSettingsItem(
                 prompt = openAiPrompt,
@@ -653,6 +673,20 @@ private fun AiSettingsDialogs(
                 isPassword = true,
             )
         }
+        DialogState.OpenAiModel -> {
+            StringInputDialog(
+                title = stringResource(R.string.settings_openai_model_dialog_title),
+                currentValue = aiSettings.openAiModel,
+                onValueConfirm = {
+                    aiCallbacks.onOpenAiModelChange(it)
+                    dismiss()
+                },
+                onDismiss = dismiss,
+                isPassword = false,
+                helperText = stringResource(R.string.settings_openai_model_hint, OpenAiModelDefaults.MODEL_ID),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
+            )
+        }
         DialogState.OpenAiPrompt -> {
             StringInputDialog(
                 title =
@@ -777,6 +811,8 @@ internal fun SettingsScreenAllGrantedPreview() {
             aiSettings =
                 AiSettings(
                     openAiApiKey = null,
+                    openAiModel = OpenAiModelDefaults.MODEL_ID,
+                    openAiReasoningEffort = AiReasoningEffort.DEFAULT,
                     openAiPrompt = "Prompt",
                     openAiReversePrompt = "Reverse prompt",
                     nativeLanguage = Language.ENGLISH,
@@ -785,6 +821,8 @@ internal fun SettingsScreenAllGrantedPreview() {
             aiCallbacks =
                 AiSettingsCallbacks(
                     onOpenAiApiKeyChange = {},
+                    onOpenAiModelChange = {},
+                    onOpenAiReasoningEffortChange = {},
                     onOpenAiPromptChange = {},
                     onOpenAiReversePromptChange = {},
                     onLanguagePairChange = { _, _ -> },

@@ -271,6 +271,11 @@
     <string name="settings_openai_api_key_dialog_title">OpenAI API Anahtarını Gir</string>
     <string name="settings_openai_api_key_not_set">Ayarlanmadı</string>
     <string name="settings_openai_api_key_set">Kaydedildi</string>
+    <string name="settings_openai_model_title">OpenAI modeli</string>
+    <string name="settings_openai_model_dialog_title">OpenAI model kimliğini gir</string>
+    <string name="settings_openai_model_hint">%1$s kullanmak için boş bırak.</string>
+    <string name="settings_openai_reasoning_effort_title">Akıl yürütme düzeyi</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Gönderme</string>
     <string name="settings_openai_prompt_title">Yapay zeka %1$s-&gt;%2$s istemi</string>
     <string name="settings_openai_prompt_dialog_title">Yapay zeka %1$s-&gt;%2$s istemini düzenle</string>
     <string name="settings_openai_prompt_default">Varsayılan %1$s-&gt;%2$s istemi kullanılıyor</string>

@@ -8,8 +8,10 @@ import com.procrastilearn.app.data.export.VocabularyImportResult
 import com.procrastilearn.app.data.export.VocabularyTransferManager
 import com.procrastilearn.app.data.local.dao.VocabularyStatsDao
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
+import com.procrastilearn.app.data.local.prefs.OpenAiModelDefaults
 import com.procrastilearn.app.data.local.prefs.OpenAiPromptDefaults
 import com.procrastilearn.app.data.local.prefs.TranslationPreferences
+import com.procrastilearn.app.domain.model.AiReasoningEffort
 import com.procrastilearn.app.domain.model.GateTimingChangeResult
 import com.procrastilearn.app.domain.model.GateTimingField
 import com.procrastilearn.app.domain.model.GateTimingValidationError
@@ -46,6 +48,8 @@ data class SettingsUiState(
     val pauseBackgroundAudio: Boolean = true,
     val newCardOrder: NewCardOrder = NewCardOrder.SEQUENTIAL,
     val openAiApiKey: String? = null,
+    val openAiModel: String = OpenAiModelDefaults.MODEL_ID,
+    val openAiReasoningEffort: AiReasoningEffort = AiReasoningEffort.DEFAULT,
     val openAiPrompt: String = OpenAiPromptDefaults.translationPrompt,
     val openAiReversePrompt: String = OpenAiPromptDefaults.reverseTranslationPrompt,
     val nativeLanguage: Language = Language.ENGLISH,
@@ -124,6 +128,10 @@ class SettingsViewModel
                     )
                 }.combine(appPreferencesRepository.pauseBackgroundAudio()) { state, pauseBackgroundAudio ->
                     state.copy(pauseBackgroundAudio = pauseBackgroundAudio)
+                }.combine(translationPreferences.openAiStore.readOpenAiModel()) { state, model ->
+                    state.copy(openAiModel = model)
+                }.combine(translationPreferences.openAiStore.readOpenAiReasoningEffort()) { state, effort ->
+                    state.copy(openAiReasoningEffort = effort)
                 }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
         private val _availableNewCount = MutableStateFlow(0)
@@ -231,6 +239,14 @@ class SettingsViewModel
 
         fun onOpenAiApiKeyChange(value: String) {
             viewModelScope.launch { translationPreferences.openAiStore.setOpenAiApiKey(value) }
+        }
+
+        fun onOpenAiModelChange(value: String) {
+            viewModelScope.launch { translationPreferences.openAiStore.setOpenAiModel(value) }
+        }
+
+        fun onOpenAiReasoningEffortChange(value: AiReasoningEffort) {
+            viewModelScope.launch { translationPreferences.openAiStore.setOpenAiReasoningEffort(value) }
         }
 
         fun onOpenAiPromptChange(value: String) {

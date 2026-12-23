@@ -271,6 +271,11 @@
     <string name="settings_openai_api_key_dialog_title">OpenAI-API-Schlüssel eingeben</string>
     <string name="settings_openai_api_key_not_set">Nicht festgelegt</string>
     <string name="settings_openai_api_key_set">Gespeichert</string>
+    <string name="settings_openai_model_title">OpenAI-Modell</string>
+    <string name="settings_openai_model_dialog_title">OpenAI-Modell-ID eingeben</string>
+    <string name="settings_openai_model_hint">Leer lassen, um %1$s zu verwenden.</string>
+    <string name="settings_openai_reasoning_effort_title">Denkaufwand</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Nicht senden</string>
     <string name="settings_openai_prompt_title">KI-Prompt %1$s→%2$s</string>
     <string name="settings_openai_prompt_dialog_title">KI-Prompt %1$s→%2$s bearbeiten</string>
     <string name="settings_openai_prompt_default">Standard-Prompt %1$s→%2$s wird verwendet</string>

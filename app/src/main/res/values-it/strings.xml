@@ -272,6 +272,11 @@
     <string name="settings_openai_api_key_dialog_title">Inserisci la chiave API OpenAI</string>
     <string name="settings_openai_api_key_not_set">Non impostata</string>
     <string name="settings_openai_api_key_set">Salvata</string>
+    <string name="settings_openai_model_title">Modello OpenAI</string>
+    <string name="settings_openai_model_dialog_title">Inserisci l’ID del modello OpenAI</string>
+    <string name="settings_openai_model_hint">Lascia vuoto per usare %1$s.</string>
+    <string name="settings_openai_reasoning_effort_title">Livello di ragionamento</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Non inviare</string>
     <string name="settings_openai_prompt_title">Prompt IA %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_dialog_title">Modifica prompt IA %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_default">Utilizzo del prompt predefinito %1$s-&gt;%2$s</string>

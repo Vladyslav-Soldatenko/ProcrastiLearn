@@ -270,6 +270,11 @@
     <string name="settings_openai_api_key_dialog_title">Nhập khóa API OpenAI</string>
     <string name="settings_openai_api_key_not_set">Chưa thiết lập</string>
     <string name="settings_openai_api_key_set">Đã lưu</string>
+    <string name="settings_openai_model_title">Mô hình OpenAI</string>
+    <string name="settings_openai_model_dialog_title">Nhập ID mô hình OpenAI</string>
+    <string name="settings_openai_model_hint">Để trống để dùng %1$s.</string>
+    <string name="settings_openai_reasoning_effort_title">Mức độ suy luận</string>
+    <string name="settings_openai_reasoning_effort_not_sent">Không gửi</string>
     <string name="settings_openai_prompt_title">Prompt AI %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_dialog_title">Chỉnh sửa prompt AI %1$s-&gt;%2$s</string>
     <string name="settings_openai_prompt_default">Đang dùng prompt %1$s-&gt;%2$s mặc định</string>
