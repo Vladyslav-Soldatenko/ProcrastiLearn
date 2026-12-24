@@ -46,4 +46,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Pauzeren van audio op de achtergrond aanvragen</string>
     <string name="settings_pause_background_audio_summary">Vraagt andere apps om audio te pauzeren terwijl een herhalingsoverlay wordt getoond. Apps kunnen audio ongeacht deze instelling blijven afspelen of stoppen.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Herhaal je flashcards direct vanaf het startscherm</string>
+    <string name="widget_nothing_to_review">Niets te herhalen</string>
+    <string name="settings_add_widget_title">Widget toevoegen</string>
+    <string name="settings_add_widget_desc">Herhaal kaarten vanaf je startscherm</string>
 </resources>

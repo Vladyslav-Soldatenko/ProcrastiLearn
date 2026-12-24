@@ -291,4 +291,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Humiling na i-pause ang background audio</string>
     <string name="settings_pause_background_audio_summary">Humihiling sa ibang app na i-pause ang audio habang ipinapakita ang review overlay. Maaaring magpatuloy o huminto ang audio ng mga app anuman ang setting na ito.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Repasuhin ang mga flashcard mula mismo sa home screen</string>
+    <string name="widget_nothing_to_review">Walang rerepasuhin</string>
+    <string name="settings_add_widget_title">Magdagdag ng widget</string>
+    <string name="settings_add_widget_desc">Magrepaso ng mga card mula sa home screen</string>
 </resources>

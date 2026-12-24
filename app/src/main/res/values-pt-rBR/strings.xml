@@ -395,4 +395,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Solicitar pausa do áudio em segundo plano</string>
     <string name="settings_pause_background_audio_summary">Solicita que outros apps pausem o áudio enquanto uma sobreposição de revisão é exibida. Os apps podem continuar reproduzindo ou interromper o áudio independentemente desta configuração.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Revise seus flashcards direto da tela inicial</string>
+    <string name="widget_nothing_to_review">Nada para revisar</string>
+    <string name="settings_add_widget_title">Adicionar widget</string>
+    <string name="settings_add_widget_desc">Revise cartões na tela inicial</string>
 </resources>

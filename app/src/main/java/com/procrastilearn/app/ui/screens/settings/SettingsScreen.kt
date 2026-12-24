@@ -58,6 +58,7 @@ import com.procrastilearn.app.ui.screens.settings.components.AboutUsDialog
 import com.procrastilearn.app.ui.screens.settings.components.AboutUsSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.AccessibilityPermissionItem
 import com.procrastilearn.app.ui.screens.settings.components.AddCardsForTodaySettingsItem
+import com.procrastilearn.app.ui.screens.settings.components.AddWidgetSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.CardsPerGateSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.ExportSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.GateCooldownSettingsItem
@@ -89,6 +90,7 @@ import com.procrastilearn.app.ui.screens.settings.components.openAccessibilitySe
 import com.procrastilearn.app.ui.screens.settings.components.openOverlaySettings
 import com.procrastilearn.app.ui.theme.MyApplicationTheme
 import com.procrastilearn.app.utils.isPermissionsGranted
+import com.procrastilearn.app.widget.rememberStudyWidgetPinAction
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -261,6 +263,7 @@ fun SettingsScreen(
                 ),
             onOverlayClick = { openOverlaySettings(ctx) },
             onA11yClick = { openAccessibilitySettings(ctx) },
+            onAddWidgetClick = rememberStudyWidgetPinAction(),
             onExportClick = {
                 val name = "vocabulary-export-${LocalDate.now()}.json"
                 exportLauncher.launch(name)
@@ -299,6 +302,7 @@ internal fun SettingsContent(
     onA11yClick: () -> Unit,
     onExportClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onAddWidgetClick: (() -> Unit)? = null,
     importOptions: ImmutableList<VocabularyImportOption> = persistentListOf(),
     onImportOptionSelect: (VocabularyImportOption) -> Unit = {},
 ) {
@@ -431,6 +435,12 @@ internal fun SettingsContent(
                 targetLanguage = targetLanguage,
                 onClick = { dialogState = DialogState.LanguageSelection },
             )
+
+            if (onAddWidgetClick != null) {
+                Spacer(Modifier.height(4.dp))
+
+                AddWidgetSettingsItem(onClick = onAddWidgetClick)
+            }
 
             SettingsSectionHeader(title = stringResource(R.string.settings_section_ai_features))
 

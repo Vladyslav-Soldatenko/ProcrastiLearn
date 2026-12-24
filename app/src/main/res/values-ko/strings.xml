@@ -375,4 +375,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">백그라운드 오디오 일시중지 요청</string>
     <string name="settings_pause_background_audio_summary">복습 오버레이가 표시되는 동안 다른 앱에 오디오 일시중지를 요청합니다. 이 설정과 관계없이 앱은 오디오를 계속 재생하거나 중지할 수 있습니다.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">홈 화면에서 바로 플래시카드를 복습하세요</string>
+    <string name="widget_nothing_to_review">복습할 카드가 없습니다</string>
+    <string name="settings_add_widget_title">위젯 추가</string>
+    <string name="settings_add_widget_desc">홈 화면에서 카드 복습하기</string>
 </resources>

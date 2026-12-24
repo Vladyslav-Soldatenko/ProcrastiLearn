@@ -346,4 +346,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">请求暂停后台音频</string>
     <string name="settings_pause_background_audio_summary">显示复习浮层时，请求其他应用暂停音频。无论此设置如何，应用都可能继续播放或停止音频。</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">直接在主屏幕上复习单词卡</string>
+    <string name="widget_nothing_to_review">暂无需要复习的内容</string>
+    <string name="settings_add_widget_title">添加小组件</string>
+    <string name="settings_add_widget_desc">在主屏幕上复习卡片</string>
 </resources>

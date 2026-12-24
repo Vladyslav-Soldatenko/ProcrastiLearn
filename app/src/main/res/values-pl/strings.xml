@@ -402,4 +402,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Poproś o wstrzymanie dźwięku w tle</string>
     <string name="settings_pause_background_audio_summary">Prosi inne aplikacje o wstrzymanie dźwięku, gdy wyświetlana jest nakładka powtórki. Aplikacje mogą niezależnie od tego ustawienia nadal odtwarzać lub zatrzymać dźwięk.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Powtarzaj fiszki prosto z ekranu głównego</string>
+    <string name="widget_nothing_to_review">Nie ma nic do powtórki</string>
+    <string name="settings_add_widget_title">Dodaj widżet</string>
+    <string name="settings_add_widget_desc">Powtarzaj fiszki z ekranu głównego</string>
 </resources>

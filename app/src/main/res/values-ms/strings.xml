@@ -295,4 +295,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Minta audio latar belakang dijeda</string>
     <string name="settings_pause_background_audio_summary">Meminta aplikasi lain menjeda audio semasa tindanan ulang kaji dipaparkan. Aplikasi boleh terus memainkan atau menghentikan audio tanpa mengira tetapan ini.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Ulang kaji kad imbas anda terus dari skrin utama</string>
+    <string name="widget_nothing_to_review">Tiada apa untuk diulang kaji</string>
+    <string name="settings_add_widget_title">Tambah widget</string>
+    <string name="settings_add_widget_desc">Ulang kaji kad dari skrin utama</string>
 </resources>

@@ -131,6 +131,13 @@ dependencies {
   implementation(libs.androidx.appfunctions)
   ksp(libs.androidx.appfunctions.compiler)
 
+  implementation(libs.androidx.glance.appwidget)
+  testImplementation(libs.androidx.glance.appwidget.testing)
+  constraints {
+    val reason = "Glance asks for WorkManager 2.7.1, which predates the Room version this app resolves."
+    implementation(libs.androidx.work.runtime) { because(reason) }
+    implementation(libs.androidx.work.runtime.ktx) { because(reason) }
+  }
   implementation(libs.fsrs)
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlinx.collections.immutable)

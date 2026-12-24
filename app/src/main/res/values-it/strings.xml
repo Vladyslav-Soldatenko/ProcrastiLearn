@@ -395,4 +395,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">Richiedi la pausa dell’audio in sottofondo</string>
     <string name="settings_pause_background_audio_summary">Chiede alle altre app di mettere in pausa l’audio mentre viene mostrato un riquadro di ripasso. Le app possono continuare o interrompere l’audio indipendentemente da questa impostazione.</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">Ripassa le tue flashcard direttamente dalla schermata Home</string>
+    <string name="widget_nothing_to_review">Niente da ripassare</string>
+    <string name="settings_add_widget_title">Aggiungi widget</string>
+    <string name="settings_add_widget_desc">Ripassa le carte dalla schermata Home</string>
 </resources>

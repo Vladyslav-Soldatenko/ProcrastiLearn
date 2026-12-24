@@ -42,6 +42,7 @@ import com.procrastilearn.app.overlay.GateCompletion
 import com.procrastilearn.app.overlay.OverlayScreen
 import com.procrastilearn.app.overlay.OverlayViewModel
 import com.procrastilearn.app.utils.ServiceLifecycleOwner
+import com.procrastilearn.app.widget.StudyWidgetController
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -109,6 +110,9 @@ class OverlayAccessibilityService : AccessibilityService() {
     @Suppress("LateinitUsage")
     internal lateinit var ownActivityForegroundStore: OwnActivityForegroundStore
 
+    @Suppress("LateinitUsage")
+    internal lateinit var studyWidgetController: StudyWidgetController
+
     private val ignoredPackages =
         setOf(
             "com.google.android.inputmethod.latin",
@@ -129,8 +133,17 @@ class OverlayAccessibilityService : AccessibilityService() {
                     invalidateForeground()
                 }
                 updateContext()
+                updateStudyWidget(intent.action)
             }
         }
+
+    private fun updateStudyWidget(action: String?) {
+        if (action == Intent.ACTION_SCREEN_OFF) {
+            studyWidgetController.requestHideTranslation()
+        } else {
+            studyWidgetController.requestRefresh()
+        }
+    }
 
     @MainThread
     internal fun setStudyUseCasesForE2eTests(
@@ -203,6 +216,9 @@ class OverlayAccessibilityService : AccessibilityService() {
         if (!::ownActivityForegroundStore.isInitialized) {
             ownActivityForegroundStore =
                 serviceEntryPoint.ownActivityForegroundStore()
+        }
+        if (!::studyWidgetController.isInitialized) {
+            studyWidgetController = serviceEntryPoint.studyWidgetController()
         }
     }
 

@@ -386,4 +386,10 @@
     </plurals>
     <string name="settings_pause_background_audio_headline">पृष्ठभूमि ऑडियो रोकने का अनुरोध</string>
     <string name="settings_pause_background_audio_summary">समीक्षा ओवरले दिखाए जाने पर दूसरे ऐप्स से ऑडियो रोकने का अनुरोध करता है। इस सेटिंग के बावजूद ऐप्स ऑडियो चलाते रह सकते हैं या रोक सकते हैं।</string>
+
+    <!-- ─── Home-screen widget ──────────────────────────────────────────────── -->
+    <string name="widget_description">होम स्क्रीन से ही अपने फ़्लैशकार्ड दोहराएं</string>
+    <string name="widget_nothing_to_review">दोहराने के लिए कुछ नहीं है</string>
+    <string name="settings_add_widget_title">विजेट जोड़ें</string>
+    <string name="settings_add_widget_desc">होम स्क्रीन से कार्ड दोहराएं</string>
 </resources>

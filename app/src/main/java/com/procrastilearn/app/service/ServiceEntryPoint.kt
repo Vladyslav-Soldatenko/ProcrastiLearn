@@ -6,6 +6,7 @@ import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
 import com.procrastilearn.app.domain.usecase.CheckVocabularyAvailabilityUseCase
 import com.procrastilearn.app.domain.usecase.GetNextVocabularyItemUseCase
 import com.procrastilearn.app.domain.usecase.SaveDifficultyRatingUseCase
+import com.procrastilearn.app.widget.StudyWidgetController
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -32,4 +33,6 @@ interface ServiceEntryPoint {
     fun dayCountersStore(): DayCountersStore
 
     fun ownActivityForegroundStore(): OwnActivityForegroundStore
+
+    fun studyWidgetController(): StudyWidgetController
 }

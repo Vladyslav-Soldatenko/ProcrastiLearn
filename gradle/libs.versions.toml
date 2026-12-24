@@ -5,6 +5,8 @@ composeLintChecks = "1.4.2"
 datastorePreferences = "1.2.1"
 fastscrollerMaterial3 = "0.3.2"
 fsrs = "1.0.0"
+glance = "1.2.0"
+workRuntime = "2.11.2"
 reorderable = "3.1.0"
 hiltCompiler = "2.59.2"
 hiltNavigationCompose = "1.3.0"
@@ -47,6 +49,10 @@ androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "
 compose-lint-checks = { module = "com.slack.lint.compose:compose-lint-checks", version.ref = "composeLintChecks" }
 compose-rules-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "composeRulesDetekt" }
 fastscroller-material3 = { module = "io.github.oikvpqya.compose.fastscroller:fastscroller-material3", version.ref = "fastscrollerMaterial3" }
+androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+androidx-glance-appwidget-testing = { module = "androidx.glance:glance-appwidget-testing", version.ref = "glance" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "workRuntime" }
+androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntime" }
 fsrs = { module = "io.github.open-spaced-repetition:fsrs", version.ref = "fsrs" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltCompiler" }
