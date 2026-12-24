@@ -1,0 +1,3 @@
+Mag-review ng flashcard gamit ang bagong widget sa home screen, nang hindi binubuksan ang app.
+Piliin ang modelo ng OpenAI at antas ng pangangatwiran para sa mga mungkahing salin.
+Inayos ang pag-crash dahil sa napakalalaking icon sa listahan ng mga app.

@@ -1,0 +1,3 @@
+Révisez vos cartes grâce au nouveau widget d’écran d’accueil, sans ouvrir l’appli.
+Choisissez le modèle OpenAI et l’effort de raisonnement pour les suggestions de traduction.
+Correction d’un plantage dû à des icônes trop volumineuses dans la liste des applis.

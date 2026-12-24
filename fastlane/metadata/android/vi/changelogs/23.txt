@@ -1,0 +1,3 @@
+Ôn thẻ ghi nhớ bằng tiện ích mới trên màn hình chính mà không cần mở ứng dụng.
+Chọn mô hình OpenAI và mức độ suy luận cho các gợi ý bản dịch.
+Đã sửa lỗi ứng dụng bị thoát do biểu tượng quá lớn trong danh sách ứng dụng.

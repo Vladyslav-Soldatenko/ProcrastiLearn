@@ -1,0 +1,3 @@
+Powtarzaj fiszki dzięki nowemu widżetowi na ekranie głównym, bez otwierania aplikacji.
+Wybierz model OpenAI i poziom rozumowania dla propozycji tłumaczeń.
+Naprawiono awarię powodowaną przez bardzo duże ikony na liście aplikacji.

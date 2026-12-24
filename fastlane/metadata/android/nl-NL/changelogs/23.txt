@@ -1,0 +1,3 @@
+Herhaal je flashcards met de nieuwe widget op je startscherm, zonder de app te openen.
+Kies het OpenAI-model en de redeneerinspanning voor vertaalsuggesties.
+Een crash door heel grote app-pictogrammen in de app-lijst is opgelost.

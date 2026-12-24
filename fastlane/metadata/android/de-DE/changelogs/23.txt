@@ -1,0 +1,3 @@
+Mit dem neuen Widget wiederholst du Karteikarten direkt auf dem Startbildschirm, ohne die App zu öffnen.
+Wähle das OpenAI-Modell und den Denkaufwand für Übersetzungsvorschläge.
+Ein Absturz durch sehr große App-Symbole in der App-Liste wurde behoben.

@@ -1,0 +1,3 @@
+Repasa tus tarjetas con el nuevo widget en la pantalla de inicio, sin abrir la app.
+Elige el modelo de OpenAI y el esfuerzo de razonamiento para las sugerencias de traducción.
+Se ha corregido un cierre inesperado causado por iconos demasiado grandes en la lista de apps.

@@ -1,0 +1,3 @@
+Ulas kartu flash lewat widget baru di layar utama tanpa membuka aplikasi.
+Pilih model OpenAI dan tingkat penalaran untuk saran terjemahan.
+Memperbaiki aplikasi yang berhenti karena ikon berukuran sangat besar di daftar aplikasi.

@@ -1,0 +1,3 @@
+Ripassa le flashcard con il nuovo widget nella schermata Home, senza aprire l'app.
+Scegli il modello OpenAI e il livello di ragionamento per i suggerimenti di traduzione.
+Risolto un arresto anomalo causato da icone troppo grandi nell'elenco delle app.

@@ -1,0 +1,3 @@
+Add a home screen widget to review flashcards without opening the app.
+Choose the OpenAI model and reasoning effort for translation suggestions.
+Fix a crash caused by very large app icons in the apps list.

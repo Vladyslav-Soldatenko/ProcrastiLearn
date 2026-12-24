@@ -1,0 +1,3 @@
+Ulang kaji kad imbas melalui widget skrin utama baharu tanpa membuka aplikasi.
+Pilih model OpenAI dan tahap penaakulan untuk cadangan terjemahan.
+Membetulkan masalah aplikasi terhenti akibat ikon yang terlalu besar dalam senarai aplikasi.

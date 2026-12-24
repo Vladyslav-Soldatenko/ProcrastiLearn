@@ -1,0 +1,3 @@
+Revise seus flashcards com o novo widget na tela inicial, sem abrir o app.
+Escolha o modelo da OpenAI e o esforço de raciocínio para as sugestões de tradução.
+Corrigida uma falha causada por ícones muito grandes na lista de apps.

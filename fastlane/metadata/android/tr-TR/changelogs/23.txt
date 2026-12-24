@@ -1,0 +1,3 @@
+Yeni ana ekran widget'ı ile uygulamayı açmadan bilgi kartlarınızı tekrar edin.
+Çeviri önerileri için OpenAI modelini ve akıl yürütme düzeyini seçin.
+Uygulama listesinde çok büyük simgelerin yol açtığı çökme düzeltildi.
