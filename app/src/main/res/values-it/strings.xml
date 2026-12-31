@@ -217,6 +217,16 @@
     <string name="settings_rating_delay_title">Ritardo di valutazione</string>
     <string name="settings_rating_delay_headline">Attendi prima di poter valutare una carta</string>
     <string name="settings_rating_delay_off">Disattivato</string>
+    <string name="settings_rating_delay_targets_headline">Dove applicare l’attesa</string>
+    <string name="settings_rating_delay_targets_both">Overlay e widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Solo overlay</string>
+    <string name="settings_rating_delay_targets_widget_only">Solo widget</string>
+    <string name="settings_rating_delay_targets_title">Applica l’attesa a</string>
+    <string name="settings_rating_delay_targets_overlay">Overlay</string>
+    <string name="settings_rating_delay_targets_overlay_desc">La carta che blocca le app selezionate</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Il widget di studio nella schermata Home</string>
+    <string name="settings_rating_delay_targets_none_hint">Seleziona almeno un’opzione. Per disattivare l’attesa, impostala su 0.</string>
 
     <string name="settings_overlay_headline">Permesso overlay</string>
     <string name="settings_overlay_support">

@@ -25,7 +25,14 @@ data class LearningPreferencesConfig(
     val ratingDelaySeconds: Int = 0,
     val newCardOrder: NewCardOrder = NewCardOrder.SEQUENTIAL,
     val cardsPerGate: Int = 1,
+    val ratingDelayTargets: RatingDelayTargets = RatingDelayTargets(),
 )
+
+val LearningPreferencesConfig.overlayRatingDelaySeconds: Int
+    get() = if (ratingDelayTargets.overlay) ratingDelaySeconds else 0
+
+val LearningPreferencesConfig.widgetRatingDelaySeconds: Int
+    get() = if (ratingDelayTargets.widget) ratingDelaySeconds else 0
 
 data class StudySelectionPolicy(
     val newPerDay: Int,

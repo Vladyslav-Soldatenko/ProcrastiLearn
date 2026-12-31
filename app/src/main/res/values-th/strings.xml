@@ -160,6 +160,16 @@
     <string name="settings_rating_delay_title">หน่วงเวลาก่อนให้คะแนน</string>
     <string name="settings_rating_delay_headline">รอก่อนจึงจะให้คะแนนบัตรคำได้</string>
     <string name="settings_rating_delay_off">ปิด</string>
+    <string name="settings_rating_delay_targets_headline">ใช้การหน่วงเวลาที่ไหน</string>
+    <string name="settings_rating_delay_targets_both">หน้าจอซ้อนทับและวิดเจ็ต</string>
+    <string name="settings_rating_delay_targets_overlay_only">หน้าจอซ้อนทับเท่านั้น</string>
+    <string name="settings_rating_delay_targets_widget_only">วิดเจ็ตเท่านั้น</string>
+    <string name="settings_rating_delay_targets_title">ใช้การหน่วงเวลากับ</string>
+    <string name="settings_rating_delay_targets_overlay">หน้าจอซ้อนทับ</string>
+    <string name="settings_rating_delay_targets_overlay_desc">บัตรคำที่บล็อกแอปที่คุณเลือก</string>
+    <string name="settings_rating_delay_targets_widget">วิดเจ็ต</string>
+    <string name="settings_rating_delay_targets_widget_desc">วิดเจ็ตทบทวนบนหน้าจอหลัก</string>
+    <string name="settings_rating_delay_targets_none_hint">เลือกอย่างน้อยหนึ่งรายการ หากต้องการปิดการหน่วงเวลา ให้ตั้งค่าเป็น 0</string>
     <string name="settings_overlay_headline">สิทธิ์แสดงทับแอปอื่น</string>
     <string name="settings_overlay_support">จำเป็นสำหรับการแสดงบัตรคำการเรียนรู้ทับแอปที่เลือก</string>
     <string name="settings_a11y_headline">ด่านการเรียนรู้ (การช่วยเหลือพิเศษ)</string>

@@ -218,6 +218,16 @@
     <string name="settings_rating_delay_title">Opóźnienie oceny</string>
     <string name="settings_rating_delay_headline">Poczekaj, zanim będzie można ocenić kartę</string>
     <string name="settings_rating_delay_off">Wyłączone</string>
+    <string name="settings_rating_delay_targets_headline">Gdzie stosować opóźnienie</string>
+    <string name="settings_rating_delay_targets_both">Nakładka i widżet</string>
+    <string name="settings_rating_delay_targets_overlay_only">Tylko nakładka</string>
+    <string name="settings_rating_delay_targets_widget_only">Tylko widżet</string>
+    <string name="settings_rating_delay_targets_title">Zastosuj opóźnienie do</string>
+    <string name="settings_rating_delay_targets_overlay">Nakładka</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Karta blokująca wybrane aplikacje</string>
+    <string name="settings_rating_delay_targets_widget">Widżet</string>
+    <string name="settings_rating_delay_targets_widget_desc">Widżet do nauki na ekranie głównym</string>
+    <string name="settings_rating_delay_targets_none_hint">Wybierz co najmniej jedną opcję. Aby wyłączyć opóźnienie, ustaw je na 0.</string>
 
     <string name="settings_overlay_headline">Uprawnienie nakładki</string>
     <string name="settings_overlay_support">

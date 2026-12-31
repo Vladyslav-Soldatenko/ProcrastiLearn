@@ -3,6 +3,7 @@ package com.procrastilearn.app.overlay
 import com.google.common.truth.Truth.assertThat
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
 import com.procrastilearn.app.domain.model.LearningPreferencesConfig
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.VocabularyItem
 import com.procrastilearn.app.domain.usecase.GetNextVocabularyItemUseCase
 import com.procrastilearn.app.domain.usecase.SaveDifficultyRatingUseCase
@@ -257,6 +258,71 @@ class OverlayViewModelRatingDelayTest {
             assertThat(viewModel.uiState.value.ratingDelaySeconds).isEqualTo(0)
 
             viewModel.onToggleShowAnswer()
+            assertThat(viewModel.uiState.value.ratingLockSecondsRemaining).isEqualTo(0)
+        }
+
+    @Test
+    fun `the delay is skipped when it does not apply to the overlay`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            policyFlow.value =
+                LearningPreferencesConfig(
+                    ratingDelaySeconds = 5,
+                    ratingDelayTargets = RatingDelayTargets(overlay = false, widget = true),
+                )
+            val item = VocabularyItem(id = 11, word = "elf", translation = "eleven", isNew = false)
+            coEvery { getNextVocabularyItem.invoke() } returns Result.success(item)
+            coEvery { saveDifficultyRating.invoke(any(), any(), any()) } returns Result.success(Unit)
+
+            val viewModel = buildViewModel()
+            viewModel.onOverlayOpened()
+            advanceUntilIdle()
+            viewModel.onToggleShowAnswer()
+
+            assertThat(viewModel.uiState.value.ratingLockSecondsRemaining).isEqualTo(0)
+
+            viewModel.onDifficultySelected(Rating.GOOD)
+            advanceUntilIdle()
+
+            coVerify(exactly = 1) { saveDifficultyRating.invoke(item.id, Rating.GOOD, item.direction) }
+        }
+
+    @Test
+    fun `an overlay only delay still locks the overlay`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            policyFlow.value =
+                LearningPreferencesConfig(
+                    ratingDelaySeconds = 5,
+                    ratingDelayTargets = RatingDelayTargets(overlay = true, widget = false),
+                )
+            val item = VocabularyItem(id = 12, word = "zwölf", translation = "twelve", isNew = false)
+            coEvery { getNextVocabularyItem.invoke() } returns Result.success(item)
+
+            val viewModel = buildViewModel()
+            viewModel.onOverlayOpened()
+            advanceUntilIdle()
+            viewModel.onToggleShowAnswer()
+
+            assertThat(viewModel.uiState.value.ratingLockSecondsRemaining).isEqualTo(5)
+        }
+
+    @Test
+    fun `a target change takes effect the next time the overlay opens`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val delayed = LearningPreferencesConfig(ratingDelaySeconds = 5)
+            policyFlow.value = delayed
+            val item = VocabularyItem(id = 13, word = "dreizehn", translation = "thirteen", isNew = false)
+            coEvery { getNextVocabularyItem.invoke() } returns Result.success(item)
+
+            val viewModel = buildViewModel()
+            viewModel.onOverlayOpened()
+            advanceUntilIdle()
+
+            policyFlow.value = delayed.copy(ratingDelayTargets = RatingDelayTargets(overlay = false))
+            viewModel.resetForNextSession()
+            viewModel.onOverlayOpened()
+            advanceUntilIdle()
+            viewModel.onToggleShowAnswer()
+
             assertThat(viewModel.uiState.value.ratingLockSecondsRemaining).isEqualTo(0)
         }
 }

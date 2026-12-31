@@ -1,6 +1,7 @@
 package com.procrastilearn.app.widget
 
 import com.procrastilearn.app.domain.model.MixMode
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.testing.WidgetTestEnvironment
 import io.mockk.coEvery
@@ -91,6 +92,12 @@ class StudyWidgetAutoRefreshTest {
         assertRefreshesAfter { env.counters.setMixMode(MixMode.NEW_FIRST) }
         assertRefreshesAfter { env.counters.setRatingDelaySeconds(4) }
     }
+
+    @Test
+    fun `a rating delay target change refreshes the widget`() =
+        assertRefreshesAfter {
+            env.counters.setRatingDelayTargets(RatingDelayTargets(widget = false))
+        }
 
     private companion object {
         const val TIMEOUT_MILLIS = 5_000L

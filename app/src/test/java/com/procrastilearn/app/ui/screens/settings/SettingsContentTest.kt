@@ -6,9 +6,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -25,6 +30,7 @@ import com.procrastilearn.app.domain.model.GateTimingValidationError
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.domain.parser.VocabularyImportOption
 import com.procrastilearn.app.testing.ComponentActivityRegistrationRule
@@ -367,6 +373,88 @@ class SettingsContentTest {
 
         assertThat(ratingDelay).isNull()
     }
+
+    @Test
+    fun `rating delay targets item is hidden while the delay is off`() {
+        setContent(ratingDelaySeconds = 0)
+
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_rating_delay_targets_headline))
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun `rating delay targets item appears and disappears with the delay`() {
+        val delay = mutableIntStateOf(0)
+        setContent(ratingDelayValue = { delay.intValue })
+        val headline = string(R.string.settings_rating_delay_targets_headline)
+
+        composeTestRule.runOnIdle { delay.intValue = 1 }
+        composeTestRule.onNodeWithText(headline).performScrollTo().assertIsDisplayed()
+
+        composeTestRule.runOnIdle { delay.intValue = 0 }
+        composeTestRule.onNodeWithText(headline).assertDoesNotExist()
+    }
+
+    @Test
+    fun `rating delay targets item sits between the rating delay and the language pair`() {
+        setContent(ratingDelaySeconds = 5)
+
+        fun top(resId: Int) = composeTestRule.onNodeWithText(string(resId)).getUnclippedBoundsInRoot().top
+
+        val delayTop = top(R.string.settings_rating_delay_headline)
+        val targetsTop = top(R.string.settings_rating_delay_targets_headline)
+        assertThat(targetsTop.value).isGreaterThan(delayTop.value)
+        assertThat(top(R.string.settings_language_pair_title).value).isGreaterThan(targetsTop.value)
+    }
+
+    @Test
+    fun `rating delay targets dialog opens with the stored selection`() {
+        setContent(ratingDelaySeconds = 5, ratingDelayTargets = RatingDelayTargets(overlay = false, widget = true))
+
+        openRatingDelayTargetsDialog()
+
+        composeTestRule.onNode(targetRow(R.string.settings_rating_delay_targets_overlay)).assertIsOff()
+        composeTestRule.onNode(targetRow(R.string.settings_rating_delay_targets_widget)).assertIsOn()
+    }
+
+    @Test
+    fun `confirming rating delay targets invokes callback and closes dialog`() {
+        var saved: RatingDelayTargets? = null
+        setContent(ratingDelaySeconds = 5, onRatingDelayTargetsChange = { saved = it })
+
+        openRatingDelayTargetsDialog()
+        composeTestRule.onNode(targetRow(R.string.settings_rating_delay_targets_widget)).performClick()
+        composeTestRule.onNodeWithText(string(R.string.action_ok)).performClick()
+
+        assertThat(saved).isEqualTo(RatingDelayTargets(overlay = true, widget = false))
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_rating_delay_targets_title))
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun `cancelling rating delay targets dialog discards the edit`() {
+        var saved: RatingDelayTargets? = null
+        setContent(ratingDelaySeconds = 5, onRatingDelayTargetsChange = { saved = it })
+
+        openRatingDelayTargetsDialog()
+        composeTestRule.onNode(targetRow(R.string.settings_rating_delay_targets_widget)).performClick()
+        composeTestRule.onNodeWithText(string(R.string.action_cancel)).performClick()
+
+        assertThat(saved).isNull()
+        openRatingDelayTargetsDialog()
+        composeTestRule.onNode(targetRow(R.string.settings_rating_delay_targets_widget)).assertIsOn()
+    }
+
+    private fun openRatingDelayTargetsDialog() {
+        composeTestRule
+            .onNodeWithText(string(R.string.settings_rating_delay_targets_headline))
+            .performScrollTo()
+            .performClick()
+    }
+
+    private fun targetRow(resId: Int) = isToggleable() and hasText(string(resId))
 
     @Test
     fun `overlay permission click delegates to callback`() {
@@ -890,6 +978,9 @@ class SettingsContentTest {
         gateTimingSaveState: () -> GateTimingSaveState = { GateTimingSaveState.Idle },
         ratingDelaySeconds: Int = 0,
         cardsPerGate: Int = 1,
+        ratingDelayTargets: RatingDelayTargets = RatingDelayTargets(),
+        ratingDelayValue: () -> Int = { ratingDelaySeconds },
+        onRatingDelayTargetsChange: (RatingDelayTargets) -> Unit = {},
         pauseBackgroundAudio: Boolean = true,
         newCardOrder: NewCardOrder = NewCardOrder.SEQUENTIAL,
         openAiApiKey: String? = null,
@@ -944,7 +1035,8 @@ class SettingsContentTest {
                             overlayInterval = overlayIntervalValue(),
                             gateCooldownMinutes = gateCooldownValue(),
                             gateTimingSaveState = gateTimingSaveState(),
-                            ratingDelaySeconds = ratingDelaySeconds,
+                            ratingDelaySeconds = ratingDelayValue(),
+                            ratingDelayTargets = ratingDelayTargets,
                             cardsPerGate = cardsPerGate,
                             pauseBackgroundAudio = pauseBackgroundAudio,
                             newCardOrder = newCardOrder,
@@ -964,6 +1056,7 @@ class SettingsContentTest {
                             onCardsPerGateChange = onCardsPerGateChange,
                             onPauseBackgroundAudioChange = onPauseBackgroundAudioChange,
                             onNewCardOrderChange = onNewCardOrderChange,
+                            onRatingDelayTargetsChange = onRatingDelayTargetsChange,
                         ),
                     aiSettings =
                         AiSettings(

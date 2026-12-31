@@ -215,6 +215,16 @@
     <string name="settings_rating_delay_title">評価までの待機時間</string>
     <string name="settings_rating_delay_headline">カードを評価できるようになるまでの待機時間</string>
     <string name="settings_rating_delay_off">オフ</string>
+    <string name="settings_rating_delay_targets_headline">待機時間の適用先</string>
+    <string name="settings_rating_delay_targets_both">オーバーレイとウィジェット</string>
+    <string name="settings_rating_delay_targets_overlay_only">オーバーレイのみ</string>
+    <string name="settings_rating_delay_targets_widget_only">ウィジェットのみ</string>
+    <string name="settings_rating_delay_targets_title">待機時間を適用する場所</string>
+    <string name="settings_rating_delay_targets_overlay">オーバーレイ</string>
+    <string name="settings_rating_delay_targets_overlay_desc">選択したアプリをブロックするカード</string>
+    <string name="settings_rating_delay_targets_widget">ウィジェット</string>
+    <string name="settings_rating_delay_targets_widget_desc">ホーム画面の学習ウィジェット</string>
+    <string name="settings_rating_delay_targets_none_hint">少なくとも1つ選択してください。待機時間をオフにするには、0に設定してください。</string>
 
     <string name="settings_overlay_headline">オーバーレイの許可</string>
     <string name="settings_overlay_support">

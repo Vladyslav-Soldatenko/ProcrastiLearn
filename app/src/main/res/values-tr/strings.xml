@@ -216,6 +216,16 @@
     <string name="settings_rating_delay_title">Değerlendirme gecikmesi</string>
     <string name="settings_rating_delay_headline">Bir kartı değerlendirebilmeden önce bekle</string>
     <string name="settings_rating_delay_off">Kapalı</string>
+    <string name="settings_rating_delay_targets_headline">Bekleme nerede uygulansın</string>
+    <string name="settings_rating_delay_targets_both">Kaplama ve widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Yalnızca kaplama</string>
+    <string name="settings_rating_delay_targets_widget_only">Yalnızca widget</string>
+    <string name="settings_rating_delay_targets_title">Beklemeyi şuna uygula</string>
+    <string name="settings_rating_delay_targets_overlay">Kaplama</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Seçtiğiniz uygulamaları engelleyen kart</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Ana ekrandaki çalışma widget’ı</string>
+    <string name="settings_rating_delay_targets_none_hint">En az birini seçin. Beklemeyi kapatmak için 0 olarak ayarlayın.</string>
 
     <string name="settings_overlay_headline">Kaplama izni</string>
     <string name="settings_overlay_support">

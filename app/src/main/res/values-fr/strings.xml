@@ -217,6 +217,16 @@
     <string name="settings_rating_delay_title">Délai de notation</string>
     <string name="settings_rating_delay_headline">Attendre avant de pouvoir noter une carte</string>
     <string name="settings_rating_delay_off">Désactivé</string>
+    <string name="settings_rating_delay_targets_headline">Où appliquer le délai</string>
+    <string name="settings_rating_delay_targets_both">Superposition et widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Superposition uniquement</string>
+    <string name="settings_rating_delay_targets_widget_only">Widget uniquement</string>
+    <string name="settings_rating_delay_targets_title">Appliquer le délai à</string>
+    <string name="settings_rating_delay_targets_overlay">Superposition</string>
+    <string name="settings_rating_delay_targets_overlay_desc">La carte qui bloque les applications sélectionnées</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Le widget de révision de l’écran d’accueil</string>
+    <string name="settings_rating_delay_targets_none_hint">Sélectionnez au moins une option. Pour désactiver le délai, réglez-le sur 0.</string>
 
     <string name="settings_overlay_headline">Autorisation de superposition</string>
     <string name="settings_overlay_support">

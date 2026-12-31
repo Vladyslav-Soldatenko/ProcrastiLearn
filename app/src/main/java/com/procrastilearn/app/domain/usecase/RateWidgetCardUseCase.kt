@@ -5,6 +5,7 @@ import com.procrastilearn.app.data.local.prefs.WidgetStateStore
 import com.procrastilearn.app.data.time.TimeTicker
 import com.procrastilearn.app.domain.model.CardSnapshot
 import com.procrastilearn.app.domain.model.ratingLockRemainingMillis
+import com.procrastilearn.app.domain.model.widgetRatingDelaySeconds
 import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
 import io.github.openspacedrepetition.Rating
 import kotlinx.coroutines.flow.first
@@ -25,7 +26,7 @@ class RateWidgetCardUseCase
             val state = widgetStateStore.read()
             val revealedAt = state.revealedAt
             if (state.pinned != snapshot || revealedAt == null) return false
-            val delaySeconds = dayCountersStore.readPolicy().first().ratingDelaySeconds
+            val delaySeconds = dayCountersStore.readPolicy().first().widgetRatingDelaySeconds
             if (ratingLockRemainingMillis(revealedAt, delaySeconds, timeTicker.now()) > 0) return false
             return repository.reviewIfUnchanged(snapshot, rating)
         }

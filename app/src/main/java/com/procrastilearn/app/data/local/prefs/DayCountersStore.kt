@@ -1,5 +1,6 @@
 package com.procrastilearn.app.data.local.prefs
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -13,6 +14,7 @@ import com.procrastilearn.app.domain.model.MAX_MAXIMUM_INTERVAL_DAYS
 import com.procrastilearn.app.domain.model.MIN_MAXIMUM_INTERVAL_DAYS
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.domain.model.StudySelectionPolicy
 import com.procrastilearn.app.domain.model.toStudySelectionPolicy
@@ -46,6 +48,8 @@ class DayCountersStore
             val OVERLAY_INTERVAL_TIME = intPreferencesKey("overlay_interval_time")
             val STUDY_DIRECTION_MODE = stringPreferencesKey("study_direction_mode")
             val RATING_DELAY_SECONDS = intPreferencesKey("rating_delay_seconds")
+            val RATING_DELAY_ON_OVERLAY = booleanPreferencesKey("rating_delay_on_overlay")
+            val RATING_DELAY_ON_WIDGET = booleanPreferencesKey("rating_delay_on_widget")
             val NEW_CARD_ORDER = stringPreferencesKey("new_card_order")
             val CARDS_PER_GATE = intPreferencesKey("cards_per_gate")
             val GATE_COOLDOWN_MINUTES = intPreferencesKey("gate_cooldown_minutes")
@@ -133,6 +137,11 @@ class DayCountersStore
                         runCatching { StudyDirectionMode.valueOf(directionName) }
                             .getOrDefault(StudyDirectionMode.BIDIRECTIONAL),
                     ratingDelaySeconds = p[K.RATING_DELAY_SECONDS] ?: DEFAULT_RATING_DELAY_SECONDS,
+                    ratingDelayTargets =
+                        RatingDelayTargets(
+                            overlay = p[K.RATING_DELAY_ON_OVERLAY] ?: true,
+                            widget = p[K.RATING_DELAY_ON_WIDGET] ?: true,
+                        ),
                     newCardOrder =
                         runCatching { NewCardOrder.valueOf(p[K.NEW_CARD_ORDER] ?: NewCardOrder.SEQUENTIAL.name) }
                             .getOrDefault(NewCardOrder.SEQUENTIAL),
@@ -187,6 +196,13 @@ class DayCountersStore
             // Range validation happens in the settings dialog (NumberInputDialog min/maxValue);
             // this setter trusts its caller instead of duplicating the bound here.
             ds.edit { it[K.RATING_DELAY_SECONDS] = value }
+        }
+
+        suspend fun setRatingDelayTargets(targets: RatingDelayTargets) {
+            ds.edit {
+                it[K.RATING_DELAY_ON_OVERLAY] = targets.overlay
+                it[K.RATING_DELAY_ON_WIDGET] = targets.widget
+            }
         }
 
         suspend fun setCardsPerGate(value: Int) {

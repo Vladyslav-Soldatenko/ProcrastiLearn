@@ -216,6 +216,16 @@
     <string name="settings_rating_delay_title">रेटिंग डिले</string>
     <string name="settings_rating_delay_headline">कार्ड रेट करने से पहले इंतज़ार करें</string>
     <string name="settings_rating_delay_off">बंद</string>
+    <string name="settings_rating_delay_targets_headline">इंतज़ार कहाँ लागू हो</string>
+    <string name="settings_rating_delay_targets_both">ओवरले और विजेट</string>
+    <string name="settings_rating_delay_targets_overlay_only">सिर्फ़ ओवरले</string>
+    <string name="settings_rating_delay_targets_widget_only">सिर्फ़ विजेट</string>
+    <string name="settings_rating_delay_targets_title">इन पर इंतज़ार लागू करें</string>
+    <string name="settings_rating_delay_targets_overlay">ओवरले</string>
+    <string name="settings_rating_delay_targets_overlay_desc">वह कार्ड जो आपके चुने हुए ऐप्स को रोकता है</string>
+    <string name="settings_rating_delay_targets_widget">विजेट</string>
+    <string name="settings_rating_delay_targets_widget_desc">होम स्क्रीन वाला स्टडी विजेट</string>
+    <string name="settings_rating_delay_targets_none_hint">कम से कम एक चुनें। इंतज़ार बंद करने के लिए इसे 0 पर सेट करें।</string>
 
     <string name="settings_overlay_headline">ओवरले परमिशन</string>
     <string name="settings_overlay_support">

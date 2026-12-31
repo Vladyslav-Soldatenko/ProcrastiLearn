@@ -200,6 +200,16 @@
     <string name="settings_rating_delay_title">评分延迟</string>
     <string name="settings_rating_delay_headline">需等待一段时间才能给卡片评分</string>
     <string name="settings_rating_delay_off">关闭</string>
+    <string name="settings_rating_delay_targets_headline">延迟应用范围</string>
+    <string name="settings_rating_delay_targets_both">悬浮窗和小组件</string>
+    <string name="settings_rating_delay_targets_overlay_only">仅悬浮窗</string>
+    <string name="settings_rating_delay_targets_widget_only">仅小组件</string>
+    <string name="settings_rating_delay_targets_title">将延迟应用于</string>
+    <string name="settings_rating_delay_targets_overlay">悬浮窗</string>
+    <string name="settings_rating_delay_targets_overlay_desc">拦截所选应用的卡片</string>
+    <string name="settings_rating_delay_targets_widget">小组件</string>
+    <string name="settings_rating_delay_targets_widget_desc">主屏幕上的学习小组件</string>
+    <string name="settings_rating_delay_targets_none_hint">请至少选择一项。要关闭延迟，请将其设为 0。</string>
 
     <string name="settings_overlay_headline">悬浮窗权限</string>
     <string name="settings_overlay_support">需要此权限才能在所选应用上层显示学习卡片。</string>

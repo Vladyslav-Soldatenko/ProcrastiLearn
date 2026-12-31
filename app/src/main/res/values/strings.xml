@@ -226,6 +226,16 @@
     <string name="settings_rating_delay_title">Rating delay</string>
     <string name="settings_rating_delay_headline">Wait before you can rate a card</string>
     <string name="settings_rating_delay_off">Off</string>
+    <string name="settings_rating_delay_targets_headline">Where to apply the delay</string>
+    <string name="settings_rating_delay_targets_both">Overlay and widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Overlay only</string>
+    <string name="settings_rating_delay_targets_widget_only">Widget only</string>
+    <string name="settings_rating_delay_targets_title">Apply delay to</string>
+    <string name="settings_rating_delay_targets_overlay">Overlay</string>
+    <string name="settings_rating_delay_targets_overlay_desc">The card that blocks your selected apps</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">The home-screen study widget</string>
+    <string name="settings_rating_delay_targets_none_hint">Select at least one. To turn the delay off, set it to 0.</string>
 
     <string name="settings_overlay_headline">Overlay permission</string>
     <string name="settings_overlay_support">

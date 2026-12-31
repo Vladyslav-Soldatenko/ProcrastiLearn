@@ -165,6 +165,16 @@
     <string name="settings_rating_delay_title">রেটিংয়ের বিলম্ব</string>
     <string name="settings_rating_delay_headline">কার্ড রেটিং দেওয়ার আগে অপেক্ষা করুন</string>
     <string name="settings_rating_delay_off">বন্ধ</string>
+    <string name="settings_rating_delay_targets_headline">বিলম্ব কোথায় প্রযোজ্য হবে</string>
+    <string name="settings_rating_delay_targets_both">ওভারলে ও উইজেট</string>
+    <string name="settings_rating_delay_targets_overlay_only">শুধু ওভারলে</string>
+    <string name="settings_rating_delay_targets_widget_only">শুধু উইজেট</string>
+    <string name="settings_rating_delay_targets_title">যেখানে বিলম্ব প্রযোজ্য</string>
+    <string name="settings_rating_delay_targets_overlay">ওভারলে</string>
+    <string name="settings_rating_delay_targets_overlay_desc">যে কার্ডটি আপনার নির্বাচিত অ্যাপ আটকে রাখে</string>
+    <string name="settings_rating_delay_targets_widget">উইজেট</string>
+    <string name="settings_rating_delay_targets_widget_desc">হোম স্ক্রিনের স্টাডি উইজেট</string>
+    <string name="settings_rating_delay_targets_none_hint">অন্তত একটি নির্বাচন করুন। বিলম্ব বন্ধ করতে এটি 0 করুন।</string>
 
     <string name="settings_overlay_headline">ওভারলে অনুমতি</string>
     <string name="settings_overlay_support">নির্বাচিত অ্যাপের ওপর শেখার কার্ড দেখাতে দরকার।</string>
