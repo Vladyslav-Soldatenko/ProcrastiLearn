@@ -3,11 +3,13 @@ package com.procrastilearn.app.e2e.widget
 import android.content.Context
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.procrastilearn.app.MainActivity
@@ -15,6 +17,7 @@ import com.procrastilearn.app.R
 import com.procrastilearn.app.data.local.entity.VocabularyEntity
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.e2e.E2E_DEFAULT_NEW_CARDS_PER_DAY
 import com.procrastilearn.app.e2e.E2E_TIMEOUT_MS
@@ -147,6 +150,71 @@ class StudyWidgetE2eTest {
         assertEquals(1, context.vocabularyById(id)?.correctCount)
     }
 
+    @Test
+    fun theRatingDelayAppliesToTheWidgetUntilTheWidgetIsRemovedFromIt() {
+        setRatingDelay(LONG_RATING_DELAY_SECONDS)
+        val id = context.seedWord("Haus", "house")
+        context.seedWord("Baum", "tree")
+
+        HostedStudyWidget(context).use { widget ->
+            widget.click(context.string(R.string.learning_show_translation))
+            widget.awaitText("house")
+            widget.click(context.string(R.string.rating_good))
+            Thread.sleep(IGNORED_TAP_SETTLE_MS)
+
+            widget.awaitText("house")
+            assertEquals(0, context.vocabularyById(id)?.correctCount)
+
+            setRatingDelayTargets(RatingDelayTargets(widget = false))
+            widget.click(context.string(R.string.rating_good))
+            widget.awaitText("Baum")
+        }
+
+        assertEquals(1, context.vocabularyById(id)?.correctCount)
+    }
+
+    @Test
+    fun aWidgetRemovedFromTheDelayInSettingsIsRatedImmediately() {
+        composeTestRule.dismissOnboardingIfPresent(context)
+        composeTestRule.navigateTo(context, R.string.nav_settings)
+        composeTestRule
+            .onNodeWithText(context.string(R.string.settings_rating_delay_headline))
+            .performScrollTo()
+            .performClick()
+        composeTestRule.onNode(hasSetTextAction()).performTextReplacement(LONG_RATING_DELAY_SECONDS.toString())
+        composeTestRule.onNodeWithText(context.string(R.string.action_ok)).performClick()
+        val targetsHeadline = hasText(context.string(R.string.settings_rating_delay_targets_headline))
+        composeTestRule.waitUntilNodeExists(targetsHeadline, E2E_TIMEOUT_MS)
+        composeTestRule.onNode(targetsHeadline).performScrollTo().performClick()
+        composeTestRule
+            .onNode(isToggleable() and hasText(context.string(R.string.settings_rating_delay_targets_widget)))
+            .performClick()
+        composeTestRule.onNodeWithText(context.string(R.string.action_ok)).performClick()
+        composeTestRule.waitUntilNodeExists(
+            hasText(context.string(R.string.settings_rating_delay_targets_overlay_only)),
+            E2E_TIMEOUT_MS,
+        )
+        val id = context.seedWord("Haus", "house")
+        context.seedWord("Baum", "tree")
+
+        HostedStudyWidget(context).use { widget ->
+            widget.click(context.string(R.string.learning_show_translation))
+            widget.awaitText("house")
+            widget.click(context.string(R.string.rating_good))
+            widget.awaitText("Baum")
+        }
+
+        assertEquals(1, context.vocabularyById(id)?.correctCount)
+    }
+
+    private fun setRatingDelay(seconds: Int) {
+        runBlocking { context.preferencesEntryPoint().dayCountersStore().setRatingDelaySeconds(seconds) }
+    }
+
+    private fun setRatingDelayTargets(targets: RatingDelayTargets) {
+        runBlocking { context.preferencesEntryPoint().dayCountersStore().setRatingDelayTargets(targets) }
+    }
+
     private fun addWordInApp(
         word: String,
         translation: String,
@@ -176,6 +244,7 @@ class StudyWidgetE2eTest {
         runBlocking {
             context.preferencesEntryPoint().dayCountersStore().run {
                 setRatingDelaySeconds(0)
+                setRatingDelayTargets(RatingDelayTargets())
                 setReviewPerDay(DEFAULT_REVIEWS_PER_DAY)
                 setMixMode(MixMode.MIX)
                 setNewCardOrder(NewCardOrder.SEQUENTIAL)
@@ -186,5 +255,7 @@ class StudyWidgetE2eTest {
     private companion object {
         const val LONGER_THAN_A_GLANCE_SESSION_MS = 70_000L
         const val DEFAULT_REVIEWS_PER_DAY = 99
+        const val LONG_RATING_DELAY_SECONDS = 60
+        const val IGNORED_TAP_SETTLE_MS = 3_000L
     }
 }

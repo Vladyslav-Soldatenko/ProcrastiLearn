@@ -216,6 +216,16 @@
     <string name="settings_rating_delay_title">Bewertungsverzögerung</string>
     <string name="settings_rating_delay_headline">Warten, bevor du eine Karte bewerten kannst</string>
     <string name="settings_rating_delay_off">Aus</string>
+    <string name="settings_rating_delay_targets_headline">Wo die Wartezeit gilt</string>
+    <string name="settings_rating_delay_targets_both">Overlay und Widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Nur Overlay</string>
+    <string name="settings_rating_delay_targets_widget_only">Nur Widget</string>
+    <string name="settings_rating_delay_targets_title">Wartezeit anwenden auf</string>
+    <string name="settings_rating_delay_targets_overlay">Overlay</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Die Karte, die deine ausgewählten Apps blockiert</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Das Lern-Widget auf dem Startbildschirm</string>
+    <string name="settings_rating_delay_targets_none_hint">Wähle mindestens eines aus. Um die Wartezeit auszuschalten, setze sie auf 0.</string>
 
     <string name="settings_overlay_headline">Overlay-Berechtigung</string>
     <string name="settings_overlay_support">

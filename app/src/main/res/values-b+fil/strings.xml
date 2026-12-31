@@ -154,6 +154,16 @@
     <string name="settings_rating_delay_title">Antala bago mag-rate</string>
     <string name="settings_rating_delay_headline">Maghintay bago mo ma-rate ang card</string>
     <string name="settings_rating_delay_off">Naka-off</string>
+    <string name="settings_rating_delay_targets_headline">Kung saan ilalapat ang paghihintay</string>
+    <string name="settings_rating_delay_targets_both">Overlay at widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Overlay lang</string>
+    <string name="settings_rating_delay_targets_widget_only">Widget lang</string>
+    <string name="settings_rating_delay_targets_title">Ilapat ang paghihintay sa</string>
+    <string name="settings_rating_delay_targets_overlay">Overlay</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Ang card na humaharang sa mga napili mong app</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Ang study widget sa home screen</string>
+    <string name="settings_rating_delay_targets_none_hint">Pumili ng kahit isa. Para i-off ang paghihintay, itakda ito sa 0.</string>
     <string name="settings_overlay_headline">Pahintulot sa overlay</string>
     <string name="settings_overlay_support">Kailangan upang maipakita ang learning card sa ibabaw ng mga napiling app.</string>
     <string name="settings_a11y_headline">Learning gate (Accessibility)</string>

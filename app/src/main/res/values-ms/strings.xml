@@ -162,6 +162,16 @@
     <string name="settings_rating_delay_title">Kelewatan penilaian</string>
     <string name="settings_rating_delay_headline">Tunggu sebelum anda boleh menilai kad</string>
     <string name="settings_rating_delay_off">Mati</string>
+    <string name="settings_rating_delay_targets_headline">Tempat menggunakan tempoh menunggu</string>
+    <string name="settings_rating_delay_targets_both">Tindanan dan widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Tindanan sahaja</string>
+    <string name="settings_rating_delay_targets_widget_only">Widget sahaja</string>
+    <string name="settings_rating_delay_targets_title">Gunakan tempoh menunggu pada</string>
+    <string name="settings_rating_delay_targets_overlay">Tindanan</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Kad yang menyekat aplikasi pilihan anda</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Widget pembelajaran di skrin utama</string>
+    <string name="settings_rating_delay_targets_none_hint">Pilih sekurang-kurangnya satu. Untuk mematikan tempoh menunggu, tetapkan kepada 0.</string>
 
     <string name="settings_overlay_headline">Kebenaran tindanan</string>
     <string name="settings_overlay_support">Diperlukan untuk memaparkan kad pembelajaran di atas apl terpilih.</string>

@@ -217,6 +217,16 @@
     <string name="settings_rating_delay_title">Atraso na avaliação</string>
     <string name="settings_rating_delay_headline">Aguardar antes de poder avaliar uma carta</string>
     <string name="settings_rating_delay_off">Desativado</string>
+    <string name="settings_rating_delay_targets_headline">Onde aplicar a espera</string>
+    <string name="settings_rating_delay_targets_both">Sobreposição e widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Somente sobreposição</string>
+    <string name="settings_rating_delay_targets_widget_only">Somente widget</string>
+    <string name="settings_rating_delay_targets_title">Aplicar a espera a</string>
+    <string name="settings_rating_delay_targets_overlay">Sobreposição</string>
+    <string name="settings_rating_delay_targets_overlay_desc">A carta que bloqueia os apps selecionados</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">O widget de estudo da tela inicial</string>
+    <string name="settings_rating_delay_targets_none_hint">Selecione pelo menos uma opção. Para desativar a espera, defina como 0.</string>
 
     <string name="settings_overlay_headline">Permissão de sobreposição</string>
     <string name="settings_overlay_support">

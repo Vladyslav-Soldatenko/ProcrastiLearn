@@ -215,6 +215,16 @@
     <string name="settings_rating_delay_title">평가 지연 시간</string>
     <string name="settings_rating_delay_headline">카드를 평가하기 전 대기 시간</string>
     <string name="settings_rating_delay_off">끄기</string>
+    <string name="settings_rating_delay_targets_headline">대기 시간 적용 위치</string>
+    <string name="settings_rating_delay_targets_both">오버레이 및 위젯</string>
+    <string name="settings_rating_delay_targets_overlay_only">오버레이만</string>
+    <string name="settings_rating_delay_targets_widget_only">위젯만</string>
+    <string name="settings_rating_delay_targets_title">대기 시간 적용 대상</string>
+    <string name="settings_rating_delay_targets_overlay">오버레이</string>
+    <string name="settings_rating_delay_targets_overlay_desc">선택한 앱을 가로막는 카드</string>
+    <string name="settings_rating_delay_targets_widget">위젯</string>
+    <string name="settings_rating_delay_targets_widget_desc">홈 화면 학습 위젯</string>
+    <string name="settings_rating_delay_targets_none_hint">하나 이상 선택하세요. 대기 시간을 끄려면 0으로 설정하세요.</string>
 
     <string name="settings_overlay_headline">오버레이 권한</string>
     <string name="settings_overlay_support">

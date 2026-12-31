@@ -218,6 +218,16 @@
     <string name="settings_rating_delay_title">Затримка оцінювання</string>
     <string name="settings_rating_delay_headline">Зачекайте, перш ніж оцінити картку</string>
     <string name="settings_rating_delay_off">Вимкнено</string>
+    <string name="settings_rating_delay_targets_headline">Де застосовувати затримку</string>
+    <string name="settings_rating_delay_targets_both">Оверлей і віджет</string>
+    <string name="settings_rating_delay_targets_overlay_only">Лише оверлей</string>
+    <string name="settings_rating_delay_targets_widget_only">Лише віджет</string>
+    <string name="settings_rating_delay_targets_title">Застосувати затримку до</string>
+    <string name="settings_rating_delay_targets_overlay">Оверлей</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Картка, що блокує вибрані додатки</string>
+    <string name="settings_rating_delay_targets_widget">Віджет</string>
+    <string name="settings_rating_delay_targets_widget_desc">Навчальний віджет на головному екрані</string>
+    <string name="settings_rating_delay_targets_none_hint">Виберіть принаймні один варіант. Щоб вимкнути затримку, установіть 0.</string>
 
     <string name="settings_overlay_headline">Дозвіл на оверлей</string>
     <string name="settings_overlay_support">

@@ -30,6 +30,7 @@ import com.procrastilearn.app.domain.model.LanguagePair
 import com.procrastilearn.app.domain.model.LearningPreferencesConfig
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.domain.model.VocabularyExportItem
 import com.procrastilearn.app.domain.model.VocabularyItem
@@ -375,6 +376,35 @@ class SettingsViewModelTest {
                 assertThat(updated.openAiReversePrompt).isEqualTo("custom reverse prompt")
                 assertThat(updated.nativeLanguage).isEqualTo(Language.GERMAN)
                 assertThat(updated.targetLanguage).isEqualTo(Language.FRENCH)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
+    fun `rating delay targets change is saved through the preferences store`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = buildViewModel()
+            val targets = RatingDelayTargets(overlay = false, widget = true)
+
+            viewModel.onRatingDelayTargetsChange(targets)
+            advanceUntilIdle()
+
+            coVerify(exactly = 1) { dayCountersStore.setRatingDelayTargets(targets) }
+        }
+
+    @Test
+    fun `uiState follows the stored rating delay targets`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = buildViewModel()
+
+            viewModel.uiState.test {
+                awaitItem()
+                assertThat(awaitItem().ratingDelayTargets).isEqualTo(RatingDelayTargets())
+
+                val overlayOnly = RatingDelayTargets(overlay = true, widget = false)
+                policyFlow.value = policyFlow.value.copy(ratingDelayTargets = overlayOnly)
+
+                assertThat(awaitItem().ratingDelayTargets).isEqualTo(overlayOnly)
                 cancelAndIgnoreRemainingEvents()
             }
         }

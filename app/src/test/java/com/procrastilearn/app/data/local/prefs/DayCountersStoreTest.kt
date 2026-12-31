@@ -2,6 +2,7 @@ package com.procrastilearn.app.data.local.prefs
 
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -13,6 +14,7 @@ import com.procrastilearn.app.domain.model.GateTimingSettings
 import com.procrastilearn.app.domain.model.GateTimingValidationError
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -65,6 +67,7 @@ class DayCountersStoreTest {
             assertThat(policy.mixMode).isEqualTo(MixMode.MIX)
             assertThat(policy.studyDirectionMode).isEqualTo(StudyDirectionMode.BIDIRECTIONAL)
             assertThat(policy.ratingDelaySeconds).isEqualTo(0)
+            assertThat(policy.ratingDelayTargets).isEqualTo(RatingDelayTargets(overlay = true, widget = true))
             assertThat(policy.newCardOrder).isEqualTo(NewCardOrder.SEQUENTIAL)
             assertThat(policy.cardsPerGate).isEqualTo(1)
             assertThat(policy.gateCooldownMinutes).isEqualTo(0)
@@ -484,5 +487,53 @@ class DayCountersStoreTest {
             assertThat(policy.reviewPerDay).isEqualTo(60)
             assertThat(policy.mixMode).isEqualTo(MixMode.NEW_FIRST)
             assertThat(policy.newCardOrder).isEqualTo(NewCardOrder.RANDOM)
+        }
+
+    @Test
+    fun setRatingDelayTargetsRoundTripsEveryCombination() =
+        runTest {
+            listOf(
+                RatingDelayTargets(overlay = true, widget = false),
+                RatingDelayTargets(overlay = false, widget = true),
+                RatingDelayTargets(overlay = false, widget = false),
+                RatingDelayTargets(overlay = true, widget = true),
+            ).forEach { targets ->
+                store.setRatingDelayTargets(targets)
+
+                assertThat(store.readPolicy().first().ratingDelayTargets).isEqualTo(targets)
+            }
+        }
+
+    @Test
+    fun aMissingRatingDelayTargetPreferenceDefaultsToOn() =
+        runTest {
+            studyPreferences.ds.edit { it[booleanPreferencesKey("rating_delay_on_widget")] = false }
+
+            assertThat(store.readPolicy().first().ratingDelayTargets)
+                .isEqualTo(RatingDelayTargets(overlay = true, widget = false))
+        }
+
+    @Test
+    fun ratingDelayTargetsAreRememberedWhileTheDelayIsOff() =
+        runTest {
+            val widgetOnly = RatingDelayTargets(overlay = false, widget = true)
+            store.setRatingDelaySeconds(5)
+            store.setRatingDelayTargets(widgetOnly)
+
+            store.setRatingDelaySeconds(0)
+            assertThat(store.readPolicy().first().ratingDelayTargets).isEqualTo(widgetOnly)
+
+            store.setRatingDelaySeconds(7)
+            assertThat(store.readPolicy().first().ratingDelayTargets).isEqualTo(widgetOnly)
+        }
+
+    @Test
+    fun setRatingDelayTargetsLeavesTheDelayItselfUntouched() =
+        runTest {
+            store.setRatingDelaySeconds(9)
+
+            store.setRatingDelayTargets(RatingDelayTargets(overlay = false, widget = true))
+
+            assertThat(store.readPolicy().first().ratingDelaySeconds).isEqualTo(9)
         }
 }

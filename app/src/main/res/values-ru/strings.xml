@@ -216,6 +216,16 @@
     <string name="settings_rating_delay_title">Задержка оценки</string>
         <string name="settings_rating_delay_headline">Подождите, прежде чем сможете оценить карточку</string>
         <string name="settings_rating_delay_off">Выкл.</string>
+        <string name="settings_rating_delay_targets_headline">Где применять задержку</string>
+        <string name="settings_rating_delay_targets_both">Оверлей и виджет</string>
+        <string name="settings_rating_delay_targets_overlay_only">Только оверлей</string>
+        <string name="settings_rating_delay_targets_widget_only">Только виджет</string>
+        <string name="settings_rating_delay_targets_title">Применить задержку к</string>
+        <string name="settings_rating_delay_targets_overlay">Оверлей</string>
+        <string name="settings_rating_delay_targets_overlay_desc">Карточка, которая блокирует выбранные приложения</string>
+        <string name="settings_rating_delay_targets_widget">Виджет</string>
+        <string name="settings_rating_delay_targets_widget_desc">Учебный виджет на главном экране</string>
+        <string name="settings_rating_delay_targets_none_hint">Выберите хотя бы один вариант. Чтобы отключить задержку, установите 0.</string>
 
         <string name="settings_openai_api_key_title">Ключ OpenAI API</string>
         <string name="settings_openai_api_key_dialog_title">Введите ключ OpenAI API</string>

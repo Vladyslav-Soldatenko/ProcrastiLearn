@@ -1,6 +1,7 @@
 package com.procrastilearn.app.widget
 
 import com.google.common.truth.Truth.assertThat
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.usecase.ResolveWidgetCardUseCase
 import com.procrastilearn.app.testing.WidgetTestEnvironment
 import io.github.openspacedrepetition.Rating
@@ -191,6 +192,40 @@ class StudyWidgetControllerTest {
             withTimeout(5_000L) {
                 controller.state.first { it is StudyWidgetUiState.Card && !it.ratingLocked }
             }
+        }
+
+    @Test
+    fun `removing the widget from the delay unlocks a counting down card`() =
+        runBlocking<Unit> {
+            env.counters.setRatingDelaySeconds(60)
+            env.addNewCard("Haus")
+            val controller = controller()
+            controller.refresh()
+            controller.reveal(controller.card.snapshot)
+            assertThat(controller.card.ratingLocked).isTrue()
+
+            env.counters.setRatingDelayTargets(RatingDelayTargets(widget = false))
+            controller.refresh()
+
+            assertThat(controller.card.ratingLocked).isFalse()
+            assertThat(controller.card.revealed).isTrue()
+        }
+
+    @Test
+    fun `adding the widget back inside the delay window locks the card again`() =
+        runBlocking<Unit> {
+            env.counters.setRatingDelaySeconds(60)
+            env.counters.setRatingDelayTargets(RatingDelayTargets(widget = false))
+            env.addNewCard("Haus")
+            val controller = controller()
+            controller.refresh()
+            controller.reveal(controller.card.snapshot)
+            assertThat(controller.card.ratingLocked).isFalse()
+
+            env.counters.setRatingDelayTargets(RatingDelayTargets(widget = true))
+            controller.refresh()
+
+            assertThat(controller.card.ratingLocked).isTrue()
         }
 
     @Test

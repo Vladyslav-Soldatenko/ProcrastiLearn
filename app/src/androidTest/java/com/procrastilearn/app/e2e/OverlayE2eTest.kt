@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -29,6 +30,7 @@ import com.procrastilearn.app.R
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
 import com.procrastilearn.app.domain.model.GateTimingChangeResult
 import com.procrastilearn.app.domain.model.MixMode
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirection
 import com.procrastilearn.app.domain.model.VocabularyItem
 import com.procrastilearn.app.domain.repository.AppPreferencesRepository
@@ -252,6 +254,35 @@ open class OverlayE2eTest {
         ).forEach { resId ->
             composeTestRule.onNodeWithText(targetContext.string(resId)).assertIsNotEnabled()
         }
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun removingTheOverlayFromTheRatingDelayLetsACardBeRatedImmediately() {
+        setRatingDelayViaSettings(RATING_DELAY_SECONDS, removedFrom = R.string.settings_rating_delay_targets_overlay)
+        selectTargetAppAsBlocked()
+
+        launchTargetAppUntilOverlayAppears()
+        revealTranslation()
+
+        composeTestRule.assertEventuallyDisplayed(hasText(targetContext.string(R.string.rating_good)), E2E_TIMEOUT_MS)
+        composeTestRule.onNodeWithTag("rating_lock_countdown", useUnmergedTree = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText(targetContext.string(R.string.rating_good)).assertIsEnabled()
+        composeTestRule.onNodeWithText(targetContext.string(R.string.rating_good)).performClick()
+        composeTestRule.waitUntilNodeGone(hasText(targetContext.string(R.string.rating_good)), E2E_TIMEOUT_MS)
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun removingOnlyTheWidgetFromTheRatingDelayKeepsTheOverlayCountdown() {
+        setRatingDelayViaSettings(RATING_DELAY_SECONDS, removedFrom = R.string.settings_rating_delay_targets_widget)
+        selectTargetAppAsBlocked()
+
+        launchTargetAppUntilOverlayAppears()
+        revealTranslation()
+
+        composeTestRule.assertEventuallyDisplayed(hasTestTag("rating_lock_countdown"), E2E_TIMEOUT_MS)
+        composeTestRule.onNodeWithText(targetContext.string(R.string.rating_good)).assertIsNotEnabled()
     }
 
     @OptIn(ExperimentalTestApi::class)
@@ -513,6 +544,7 @@ open class OverlayE2eTest {
         dayCountersStore().setOverlayInterval(0)
         dayCountersStore().setGateCooldownMinutes(0)
         dayCountersStore().setRatingDelaySeconds(0)
+        dayCountersStore().setRatingDelayTargets(RatingDelayTargets())
         dayCountersStore().resetFor(todayStamp())
     }
 
@@ -704,7 +736,10 @@ open class OverlayE2eTest {
         composeTestRule.waitForIdle()
     }
 
-    private fun setRatingDelayViaSettings(seconds: Int) {
+    private fun setRatingDelayViaSettings(
+        seconds: Int,
+        removedFrom: Int? = null,
+    ) {
         composeTestRule.waitUntilNodeExists(hasText(targetContext.string(R.string.nav_settings)), E2E_TIMEOUT_MS)
         composeTestRule
             .onNodeWithContentDescription(targetContext.string(R.string.nav_settings), useUnmergedTree = true)
@@ -720,9 +755,20 @@ open class OverlayE2eTest {
         composeTestRule.onNodeWithText(targetContext.string(R.string.action_ok)).performClick()
         composeTestRule.waitForIdle()
 
+        if (removedFrom != null) removeRatingDelayTarget(removedFrom)
+
         composeTestRule
             .onNodeWithContentDescription(targetContext.string(R.string.nav_apps), useUnmergedTree = true)
             .performClick()
+        composeTestRule.waitForIdle()
+    }
+
+    private fun removeRatingDelayTarget(labelResId: Int) {
+        val headline = hasText(targetContext.string(R.string.settings_rating_delay_targets_headline))
+        composeTestRule.waitUntilNodeExists(headline, E2E_TIMEOUT_MS)
+        composeTestRule.onNode(headline).performScrollTo().performClick()
+        composeTestRule.onNode(isToggleable() and hasText(targetContext.string(labelResId))).performClick()
+        composeTestRule.onNodeWithText(targetContext.string(R.string.action_ok)).performClick()
         composeTestRule.waitForIdle()
     }
 

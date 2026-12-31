@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
 import com.procrastilearn.app.data.repository.NoAvailableItemsException
 import com.procrastilearn.app.domain.model.VocabularyItem
+import com.procrastilearn.app.domain.model.overlayRatingDelaySeconds
 import com.procrastilearn.app.domain.usecase.GetNextVocabularyItemUseCase
 import com.procrastilearn.app.domain.usecase.SaveDifficultyRatingUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -159,7 +160,7 @@ class OverlayViewModel
         private fun loadRatingDelay() {
             viewModelScope.launch {
                 val delaySeconds =
-                    runCatching { dayCountersStore.readPolicy().first().ratingDelaySeconds }
+                    runCatching { dayCountersStore.readPolicy().first().overlayRatingDelaySeconds }
                         .getOrDefault(0)
                 _uiState.update { it.copy(ratingDelaySeconds = delaySeconds) }
             }

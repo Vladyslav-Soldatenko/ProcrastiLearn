@@ -80,6 +80,8 @@ import com.procrastilearn.app.ui.screens.settings.components.OpenAiReversePrompt
 import com.procrastilearn.app.ui.screens.settings.components.OverlayPermissionItem
 import com.procrastilearn.app.ui.screens.settings.components.PauseBackgroundAudioSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.RatingDelaySettingsItem
+import com.procrastilearn.app.ui.screens.settings.components.RatingDelayTargetsDialog
+import com.procrastilearn.app.ui.screens.settings.components.RatingDelayTargetsSettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.ReviewPerDaySettingsItem
 import com.procrastilearn.app.ui.screens.settings.components.SettingsSectionHeader
 import com.procrastilearn.app.ui.screens.settings.components.ShowOverlayIntervalSettingsItem
@@ -124,6 +126,8 @@ sealed interface DialogState {
     object CardsPerGate : DialogState
 
     object RatingDelay : DialogState
+
+    object RatingDelayTargets : DialogState
 
     object AboutUs : DialogState
 
@@ -225,6 +229,7 @@ fun SettingsScreen(
                     cardsPerGate = state.cardsPerGate,
                     pauseBackgroundAudio = state.pauseBackgroundAudio,
                     ratingDelaySeconds = state.ratingDelaySeconds,
+                    ratingDelayTargets = state.ratingDelayTargets,
                     newCardOrder = state.newCardOrder,
                 ),
             studyCallbacks =
@@ -240,6 +245,7 @@ fun SettingsScreen(
                     onCardsPerGateChange = viewModel::onCardsPerGateChange,
                     onPauseBackgroundAudioChange = viewModel::onPauseBackgroundAudioChange,
                     onRatingDelayChange = viewModel::onRatingDelayChange,
+                    onRatingDelayTargetsChange = viewModel::onRatingDelayTargetsChange,
                     onNewCardOrderChange = viewModel::onNewCardOrderChange,
                 ),
             aiSettings =
@@ -427,6 +433,15 @@ internal fun SettingsContent(
                 value = ratingDelaySeconds,
                 onClick = { dialogState = DialogState.RatingDelay },
             )
+
+            if (ratingDelaySeconds > 0) {
+                Spacer(Modifier.height(4.dp))
+
+                RatingDelayTargetsSettingsItem(
+                    targets = studySettings.ratingDelayTargets,
+                    onClick = { dialogState = DialogState.RatingDelayTargets },
+                )
+            }
 
             Spacer(Modifier.height(4.dp))
 
@@ -635,16 +650,11 @@ private fun SettingsDialogs(
                 onDismiss = dismiss,
             )
         }
-        DialogState.RatingDelay -> {
-            NumberInputDialog(
-                title = stringResource(R.string.settings_rating_delay_title),
-                currentValue = studySettings.ratingDelaySeconds,
-                minValue = 0,
-                maxValue = MAX_RATING_DELAY_SECONDS,
-                onValueConfirm = {
-                    studyCallbacks.onRatingDelayChange(it)
-                    dismiss()
-                },
+        DialogState.RatingDelay, DialogState.RatingDelayTargets -> {
+            RatingDelayDialogs(
+                dialogState = dialogState,
+                studySettings = studySettings,
+                studyCallbacks = studyCallbacks,
                 onDismiss = dismiss,
             )
         }
@@ -660,6 +670,37 @@ private fun SettingsDialogs(
         else -> {
             AiSettingsDialogs(dialogState, dismiss, aiSettings, aiCallbacks)
         }
+    }
+}
+
+@Composable
+private fun RatingDelayDialogs(
+    dialogState: DialogState,
+    studySettings: StudySettings,
+    studyCallbacks: StudySettingsCallbacks,
+    onDismiss: () -> Unit,
+) {
+    if (dialogState == DialogState.RatingDelayTargets) {
+        RatingDelayTargetsDialog(
+            currentTargets = studySettings.ratingDelayTargets,
+            onConfirm = {
+                studyCallbacks.onRatingDelayTargetsChange(it)
+                onDismiss()
+            },
+            onDismiss = onDismiss,
+        )
+    } else {
+        NumberInputDialog(
+            title = stringResource(R.string.settings_rating_delay_title),
+            currentValue = studySettings.ratingDelaySeconds,
+            minValue = 0,
+            maxValue = MAX_RATING_DELAY_SECONDS,
+            onValueConfirm = {
+                studyCallbacks.onRatingDelayChange(it)
+                onDismiss()
+            },
+            onDismiss = onDismiss,
+        )
     }
 }
 

@@ -215,6 +215,16 @@
     <string name="settings_rating_delay_title">Độ trễ đánh giá</string>
     <string name="settings_rating_delay_headline">Chờ trước khi có thể đánh giá một thẻ</string>
     <string name="settings_rating_delay_off">Tắt</string>
+    <string name="settings_rating_delay_targets_headline">Nơi áp dụng thời gian chờ</string>
+    <string name="settings_rating_delay_targets_both">Lớp phủ và tiện ích</string>
+    <string name="settings_rating_delay_targets_overlay_only">Chỉ lớp phủ</string>
+    <string name="settings_rating_delay_targets_widget_only">Chỉ tiện ích</string>
+    <string name="settings_rating_delay_targets_title">Áp dụng thời gian chờ cho</string>
+    <string name="settings_rating_delay_targets_overlay">Lớp phủ</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Thẻ chặn các ứng dụng bạn đã chọn</string>
+    <string name="settings_rating_delay_targets_widget">Tiện ích</string>
+    <string name="settings_rating_delay_targets_widget_desc">Tiện ích học tập trên màn hình chính</string>
+    <string name="settings_rating_delay_targets_none_hint">Chọn ít nhất một mục. Để tắt thời gian chờ, hãy đặt thành 0.</string>
 
     <string name="settings_overlay_headline">Quyền lớp phủ</string>
     <string name="settings_overlay_support">

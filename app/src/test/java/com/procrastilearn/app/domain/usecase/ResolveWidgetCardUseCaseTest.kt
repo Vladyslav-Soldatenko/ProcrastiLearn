@@ -2,6 +2,7 @@ package com.procrastilearn.app.domain.usecase
 
 import com.google.common.truth.Truth.assertThat
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirection
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.domain.model.WidgetState
@@ -131,5 +132,28 @@ class ResolveWidgetCardUseCaseTest {
             env.addNewCard("Haus")
 
             assertThat(env.resolve()?.item?.word).isEqualTo("Haus")
+        }
+
+    @Test
+    fun `a revealed card reports the remaining lock when the delay applies to the widget`() =
+        runBlocking<Unit> {
+            env.counters.setRatingDelaySeconds(5)
+            env.counters.setRatingDelayTargets(RatingDelayTargets(overlay = false, widget = true))
+            env.addNewCard("Haus")
+            env.reveal(checkNotNull(env.resolve()).snapshot)
+            env.clock.currentMillis += 2_000L
+
+            assertThat(env.resolve()?.ratingLockMillis).isEqualTo(3_000L)
+        }
+
+    @Test
+    fun `a revealed card is not locked when the delay does not apply to the widget`() =
+        runBlocking<Unit> {
+            env.counters.setRatingDelaySeconds(5)
+            env.counters.setRatingDelayTargets(RatingDelayTargets(overlay = true, widget = false))
+            env.addNewCard("Haus")
+            env.reveal(checkNotNull(env.resolve()).snapshot)
+
+            assertThat(env.resolve()?.ratingLockMillis).isEqualTo(0L)
         }
 }

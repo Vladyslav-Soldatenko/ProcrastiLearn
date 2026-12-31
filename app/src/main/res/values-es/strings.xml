@@ -217,6 +217,16 @@
     <string name="settings_rating_delay_title">Retraso de valoración</string>
     <string name="settings_rating_delay_headline">Espera antes de poder valorar una tarjeta</string>
     <string name="settings_rating_delay_off">Desactivado</string>
+    <string name="settings_rating_delay_targets_headline">Dónde aplicar la espera</string>
+    <string name="settings_rating_delay_targets_both">Superposición y widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Solo superposición</string>
+    <string name="settings_rating_delay_targets_widget_only">Solo widget</string>
+    <string name="settings_rating_delay_targets_title">Aplicar la espera a</string>
+    <string name="settings_rating_delay_targets_overlay">Superposición</string>
+    <string name="settings_rating_delay_targets_overlay_desc">La tarjeta que bloquea las apps seleccionadas</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">El widget de estudio de la pantalla de inicio</string>
+    <string name="settings_rating_delay_targets_none_hint">Selecciona al menos una opción. Para desactivar la espera, ponla en 0.</string>
 
     <string name="settings_overlay_headline">Permiso de superposición</string>
     <string name="settings_overlay_support">

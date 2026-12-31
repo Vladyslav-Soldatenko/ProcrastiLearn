@@ -18,6 +18,7 @@ import com.procrastilearn.app.domain.model.GateTimingValidationError
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.domain.parser.VocabularyImportOption
 import com.procrastilearn.app.domain.repository.AppPreferencesRepository
@@ -44,6 +45,7 @@ data class SettingsUiState(
     val overlayInterval: Int = 0,
     val gateCooldownMinutes: Int = 0,
     val ratingDelaySeconds: Int = 0,
+    val ratingDelayTargets: RatingDelayTargets = RatingDelayTargets(),
     val cardsPerGate: Int = 1,
     val pauseBackgroundAudio: Boolean = true,
     val newCardOrder: NewCardOrder = NewCardOrder.SEQUENTIAL,
@@ -118,6 +120,7 @@ class SettingsViewModel
                         overlayInterval = policy.overlayInterval,
                         gateCooldownMinutes = policy.gateCooldownMinutes,
                         ratingDelaySeconds = policy.ratingDelaySeconds,
+                        ratingDelayTargets = policy.ratingDelayTargets,
                         cardsPerGate = policy.cardsPerGate,
                         newCardOrder = policy.newCardOrder,
                         openAiApiKey = apiKey,
@@ -227,6 +230,10 @@ class SettingsViewModel
 
         fun onRatingDelayChange(value: Int) {
             viewModelScope.launch { dayCountersStore.setRatingDelaySeconds(value) }
+        }
+
+        fun onRatingDelayTargetsChange(targets: RatingDelayTargets) {
+            viewModelScope.launch { dayCountersStore.setRatingDelayTargets(targets) }
         }
 
         fun onCardsPerGateChange(value: Int) {

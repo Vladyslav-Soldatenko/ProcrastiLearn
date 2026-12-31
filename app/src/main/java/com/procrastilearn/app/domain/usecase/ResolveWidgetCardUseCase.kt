@@ -6,6 +6,7 @@ import com.procrastilearn.app.data.repository.NoAvailableItemsException
 import com.procrastilearn.app.data.time.TimeTicker
 import com.procrastilearn.app.domain.model.WidgetCard
 import com.procrastilearn.app.domain.model.ratingLockRemainingMillis
+import com.procrastilearn.app.domain.model.widgetRatingDelaySeconds
 import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
@@ -42,7 +43,7 @@ class ResolveWidgetCardUseCase
 
         private suspend fun ratingLockMillis(revealedAt: Long?): Long {
             if (revealedAt == null) return 0L
-            val delaySeconds = dayCountersStore.readPolicy().first().ratingDelaySeconds
+            val delaySeconds = dayCountersStore.readPolicy().first().widgetRatingDelaySeconds
             return ratingLockRemainingMillis(revealedAt, delaySeconds, timeTicker.now())
         }
     }

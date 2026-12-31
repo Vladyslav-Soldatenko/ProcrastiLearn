@@ -5,6 +5,7 @@ import com.procrastilearn.app.domain.model.GateTimingField
 import com.procrastilearn.app.domain.model.Language
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.NewCardOrder
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.ui.GateTimingSaveResult
 import com.procrastilearn.app.ui.GateTimingSaveState
@@ -24,6 +25,7 @@ data class StudySettings(
     val ratingDelaySeconds: Int,
     val newCardOrder: NewCardOrder,
     val gateTimingSaveState: GateTimingSaveState = GateTimingSaveState.Idle,
+    val ratingDelayTargets: RatingDelayTargets = RatingDelayTargets(),
 )
 
 data class StudySettingsCallbacks(
@@ -42,6 +44,7 @@ data class StudySettingsCallbacks(
     val onRatingDelayChange: (Int) -> Unit,
     val onNewCardOrderChange: (NewCardOrder) -> Unit,
     val clearGateTimingSaveState: () -> Unit = {},
+    val onRatingDelayTargetsChange: (RatingDelayTargets) -> Unit = {},
 )
 
 data class AiSettings(

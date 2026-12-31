@@ -2,6 +2,7 @@ package com.procrastilearn.app.domain.usecase
 
 import com.google.common.truth.Truth.assertThat
 import com.procrastilearn.app.domain.model.CardSnapshot
+import com.procrastilearn.app.domain.model.RatingDelayTargets
 import com.procrastilearn.app.testing.WidgetTestEnvironment
 import io.github.openspacedrepetition.Rating
 import kotlinx.coroutines.runBlocking
@@ -104,5 +105,30 @@ class RateWidgetCardUseCaseTest {
             env.clock.currentMillis += 5_000L
 
             assertThat(env.rate(card, Rating.GOOD)).isTrue()
+        }
+
+    @Test
+    fun `the rating delay is ignored when it does not apply to the widget`() =
+        runBlocking<Unit> {
+            env.counters.setRatingDelaySeconds(5)
+            env.counters.setRatingDelayTargets(RatingDelayTargets(overlay = true, widget = false))
+            val card = pinnedCard()
+            env.reveal(card)
+
+            assertThat(env.rate(card, Rating.GOOD)).isTrue()
+            assertThat(env.entity(id).correctCount).isEqualTo(1)
+        }
+
+    @Test
+    fun `a widget only delay still blocks an early tap`() =
+        runBlocking<Unit> {
+            env.counters.setRatingDelaySeconds(5)
+            env.counters.setRatingDelayTargets(RatingDelayTargets(overlay = false, widget = true))
+            val card = pinnedCard()
+            env.reveal(card)
+            env.clock.currentMillis += 4_999L
+
+            assertThat(env.rate(card, Rating.GOOD)).isFalse()
+            assertNotRated()
         }
 }

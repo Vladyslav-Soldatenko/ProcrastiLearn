@@ -215,6 +215,16 @@
     <string name="settings_rating_delay_title">Jeda penilaian</string>
     <string name="settings_rating_delay_headline">Tunggu sebelum bisa menilai kartu</string>
     <string name="settings_rating_delay_off">Nonaktif</string>
+    <string name="settings_rating_delay_targets_headline">Tempat jeda diterapkan</string>
+    <string name="settings_rating_delay_targets_both">Overlay dan widget</string>
+    <string name="settings_rating_delay_targets_overlay_only">Hanya overlay</string>
+    <string name="settings_rating_delay_targets_widget_only">Hanya widget</string>
+    <string name="settings_rating_delay_targets_title">Terapkan jeda pada</string>
+    <string name="settings_rating_delay_targets_overlay">Overlay</string>
+    <string name="settings_rating_delay_targets_overlay_desc">Kartu yang memblokir aplikasi pilihan Anda</string>
+    <string name="settings_rating_delay_targets_widget">Widget</string>
+    <string name="settings_rating_delay_targets_widget_desc">Widget belajar di layar utama</string>
+    <string name="settings_rating_delay_targets_none_hint">Pilih minimal satu. Untuk menonaktifkan jeda, atur ke 0.</string>
 
     <string name="settings_overlay_headline">Izin overlay</string>
     <string name="settings_overlay_support">
