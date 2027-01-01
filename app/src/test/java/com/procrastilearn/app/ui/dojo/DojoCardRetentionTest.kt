@@ -152,6 +152,7 @@ class DojoCardRetentionTest {
         tap(R.string.learning_show_translation)
         tap(R.string.rating_again)
         composeTestRule.waitUntilAtLeastOneExists(hasText(SECOND_WORD), TIMEOUT_MS)
+        letCardSettle()
     }
 
     private fun makeFailedCardDue() {
@@ -162,6 +163,10 @@ class DojoCardRetentionTest {
         }
         ticks.value = System.currentTimeMillis()
         composeTestRule.waitUntilAtLeastOneExists(hasText(ONE_REVIEW_DUE), TIMEOUT_MS)
+        letCardSettle()
+    }
+
+    private fun letCardSettle() {
         repeat(SETTLE_ROUNDS) {
             composeTestRule.waitForIdle()
             Thread.sleep(SETTLE_STEP_MS)

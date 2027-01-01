@@ -86,12 +86,18 @@ class DojoDueCardE2eTest {
         tap(R.string.learning_show_translation)
         tap(R.string.rating_again)
         composeTestRule.waitUntilNodeExists(hasText(SECOND_WORD), E2E_TIMEOUT_MS)
+        letCardSettle()
     }
 
     private fun waitUntilFailedCardIsDue() {
         composeTestRule.onNode(hasText(ONE_REVIEW_DUE), useUnmergedTree = true).assertDoesNotExist()
         composeTestRule.waitUntilNodeExists(hasText(ONE_REVIEW_DUE), DUE_TIMEOUT_MS)
-        // The header and the card watch the clock separately, so the card may lag behind the counter.
+        letCardSettle()
+    }
+
+    // The card may still change after a new word or count first shows: a rating loads the next card more than
+    // once, and the header and the card watch the clock separately.
+    private fun letCardSettle() {
         Thread.sleep(CARD_SETTLE_MS)
         composeTestRule.waitForIdle()
     }
