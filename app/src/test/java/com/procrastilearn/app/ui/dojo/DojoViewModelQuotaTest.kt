@@ -9,6 +9,7 @@ import com.procrastilearn.app.domain.model.LearningPreferencesConfig
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.VocabularyItem
 import com.procrastilearn.app.domain.model.toStudySelectionPolicy
+import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
 import com.procrastilearn.app.domain.usecase.GetNextVocabularyItemUseCase
 import com.procrastilearn.app.domain.usecase.SaveDifficultyRatingUseCase
 import com.procrastilearn.app.domain.usecase.UndoLastRatingUseCase
@@ -38,6 +39,7 @@ class DojoViewModelQuotaTest {
     private lateinit var vocabularyStatsDao: VocabularyStatsDao
     private lateinit var dayCountersStore: DayCountersStore
     private lateinit var undoLastRating: UndoLastRatingUseCase
+    private lateinit var studyRepository: VocabularyStudyRepository
 
     private lateinit var countersFlow: MutableStateFlow<DayCounters>
     private lateinit var policyFlow: MutableStateFlow<LearningPreferencesConfig>
@@ -62,6 +64,8 @@ class DojoViewModelQuotaTest {
         vocabularyStatsDao = mockk()
         dayCountersStore = mockk()
         undoLastRating = mockk()
+        studyRepository = mockk()
+        coEvery { studyRepository.snapshotCard(any(), any()) } returns null
 
         // Default flows
         countersFlow =
@@ -112,6 +116,7 @@ class DojoViewModelQuotaTest {
             dayCountersStore,
             undoLastRating,
             DojoCountersSource(vocabularyStatsDao, dayCountersStore, fakeTimeTicker),
+            studyRepository,
         )
 
     @Test

@@ -5,8 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.procrastilearn.app.data.counter.DayCounters
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
 import com.procrastilearn.app.data.repository.NoAvailableItemsException
+import com.procrastilearn.app.domain.model.CardSnapshot
 import com.procrastilearn.app.domain.model.StudySelectionPolicy
 import com.procrastilearn.app.domain.model.VocabularyItem
+import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
 import com.procrastilearn.app.domain.usecase.GetNextVocabularyItemUseCase
 import com.procrastilearn.app.domain.usecase.SaveDifficultyRatingUseCase
 import com.procrastilearn.app.domain.usecase.UndoLastRatingUseCase
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -33,6 +36,7 @@ class DojoViewModel
         private val dayCountersStore: DayCountersStore,
         private val undoLastRating: UndoLastRatingUseCase,
         private val dojoCounters: DojoCountersSource,
+        private val studyRepository: VocabularyStudyRepository,
     ) : ViewModel() {
         private val flashcardState = MutableStateFlow(FlashcardState())
         private val undoEvent = MutableStateFlow<UndoEvent?>(null)
@@ -85,11 +89,6 @@ class DojoViewModel
 
         init {
             loadNextWord()
-            // The current flashcard is otherwise only refreshed from here and after a
-            // local rating. If a due-count/quota/new-word change happens for any other
-            // reason (a review from the overlay, a quota raised in Settings, a word
-            // added from the Add Word screen), re-fetch so the card shown here can't go
-            // stale or get stuck on an outdated empty state.
             viewModelScope.launch {
                 combine(
                     dojoCounters.reviewsDueAndSkippedCount,
@@ -98,7 +97,7 @@ class DojoViewModel
                     dojoCounters.newTotalCount.distinctUntilChanged(),
                 ) { due, counters, policy, newTotal -> DueCountersSnapshot(due, counters, policy, newTotal) }
                     .drop(1)
-                    .collect { loadNextWord() }
+                    .collect { refreshCurrentWord() }
             }
         }
 
@@ -144,6 +143,24 @@ class DojoViewModel
             undoEvent.value = null
         }
 
+        // Reviews elsewhere, quota changes and added words land here. A card that can still be
+        // rated is kept, so its revealed answer and scroll position survive.
+        private suspend fun refreshCurrentWord() {
+            val snapshot = flashcardState.value.snapshot
+            if (snapshot == null) {
+                loadNextWord()
+                return
+            }
+            val item = studyRepository.findIfStillReviewable(snapshot)
+            // A rating or an undo may have replaced the card while the lookup was running.
+            if (flashcardState.value.snapshot != snapshot) return
+            if (item == null) {
+                loadNextWord()
+            } else {
+                flashcardState.update { it.copy(vocabularyItem = item) }
+            }
+        }
+
         private fun loadNextWord() {
             viewModelScope.launch {
                 pendingRestoredItem?.let { restored ->
@@ -159,6 +176,7 @@ class DojoViewModel
                 flashcardState.value = flashcardState.value.copy(isLoading = true)
                 getNextVocabularyItem()
                     .onSuccess { item ->
+                        val snapshot = studyRepository.snapshotCard(item.id, item.direction)
                         // A pin may have been set by onUndo() while this fetch was in
                         // flight; don't let a stale fetch clobber the restored card.
                         if (pendingRestoredItem != null) return@onSuccess
@@ -167,6 +185,7 @@ class DojoViewModel
                                 vocabularyItem = item,
                                 isLoading = false,
                                 showAnswer = false,
+                                snapshot = snapshot,
                             )
                     }.onFailure { exception ->
                         if (pendingRestoredItem != null) return@onFailure
@@ -189,6 +208,7 @@ class DojoViewModel
             val vocabularyItem: VocabularyItem? = null,
             val showAnswer: Boolean = false,
             val isLoading: Boolean = false,
+            val snapshot: CardSnapshot? = null,
         )
 
         private data class BaseDojoState(

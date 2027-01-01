@@ -6,11 +6,13 @@ import com.procrastilearn.app.data.local.dao.VocabularyStatsDao
 import com.procrastilearn.app.data.local.prefs.DayCountersStore
 import com.procrastilearn.app.data.repository.NoAvailableItemsException
 import com.procrastilearn.app.data.time.TimeTicker
+import com.procrastilearn.app.domain.model.CardSnapshot
 import com.procrastilearn.app.domain.model.LearningPreferencesConfig
 import com.procrastilearn.app.domain.model.MixMode
 import com.procrastilearn.app.domain.model.StudyDirectionMode
 import com.procrastilearn.app.domain.model.VocabularyItem
 import com.procrastilearn.app.domain.model.toStudySelectionPolicy
+import com.procrastilearn.app.domain.repository.VocabularyStudyRepository
 import com.procrastilearn.app.domain.usecase.GetNextVocabularyItemUseCase
 import com.procrastilearn.app.domain.usecase.SaveDifficultyRatingUseCase
 import com.procrastilearn.app.domain.usecase.UndoLastRatingUseCase
@@ -21,6 +23,7 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,6 +46,7 @@ class DojoViewModelDueCountTest {
     private lateinit var vocabularyStatsDao: VocabularyStatsDao
     private lateinit var dayCountersStore: DayCountersStore
     private lateinit var undoLastRating: UndoLastRatingUseCase
+    private lateinit var studyRepository: VocabularyStudyRepository
 
     private lateinit var countersFlow: MutableStateFlow<DayCounters>
     private lateinit var policyFlow: MutableStateFlow<LearningPreferencesConfig>
@@ -67,6 +71,8 @@ class DojoViewModelDueCountTest {
         vocabularyStatsDao = mockk()
         dayCountersStore = mockk()
         undoLastRating = mockk()
+        studyRepository = mockk()
+        coEvery { studyRepository.snapshotCard(any(), any()) } returns null
 
         // Default flows
         countersFlow =
@@ -117,6 +123,7 @@ class DojoViewModelDueCountTest {
             dayCountersStore,
             undoLastRating,
             DojoCountersSource(vocabularyStatsDao, dayCountersStore, fakeTimeTicker),
+            studyRepository,
         )
 
     @Test
@@ -239,23 +246,124 @@ class DojoViewModelDueCountTest {
         }
 
     @Test
-    fun `flashcard re-fetches when newTotalCount changes even though due count, counters, and policy are unchanged`() =
+    fun `a card that is no longer reviewable is replaced when only newTotalCount changes`() =
         runTest(mainDispatcherRule.testDispatcher) {
             val first = VocabularyItem(id = 1, word = "first", translation = "первый", isNew = true)
             val second = VocabularyItem(id = 2, word = "second", translation = "второй", isNew = true)
             coEvery { getNextVocabularyItem.invoke() } returnsMany
                 listOf(Result.success(first), Result.success(second))
+            stubSnapshot(first)
+            coEvery { studyRepository.findIfStillReviewable(snapshotOf(first)) } returns null
 
             val viewModel = buildViewModel()
             advanceUntilIdle()
-            assertThat(viewModel.uiState.value.vocabularyItem).isEqualTo(first)
+            viewModel.onToggleShowAnswer()
 
             newTotalCountFlow.value = newTotalCountFlow.value + 1
             advanceUntilIdle()
 
             assertThat(viewModel.uiState.value.vocabularyItem).isEqualTo(second)
+            assertThat(viewModel.uiState.value.showAnswer).isFalse()
             coVerify(exactly = 2) { getNextVocabularyItem.invoke() }
         }
+
+    @Test
+    fun `a revealed card that is still reviewable stays revealed when another card becomes due`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val current = VocabularyItem(id = 1, word = "current", translation = "текущий", isNew = true)
+            coEvery { getNextVocabularyItem.invoke() } returns Result.success(current)
+            stubSnapshot(current)
+            coEvery { studyRepository.findIfStillReviewable(snapshotOf(current)) } returns current
+
+            val viewModel = buildViewModel()
+            advanceUntilIdle()
+            viewModel.onToggleShowAnswer()
+            advanceUntilIdle()
+
+            dueCountFlow.value = dueCountFlow.value + 1
+            advanceUntilIdle()
+
+            assertThat(viewModel.uiState.value.vocabularyItem).isEqualTo(current)
+            assertThat(viewModel.uiState.value.showAnswer).isTrue()
+            assertThat(viewModel.uiState.value.isLoading).isFalse()
+            assertThat(viewModel.uiState.value.pendingReviewCount).isEqualTo(11)
+            coVerify(exactly = 1) { getNextVocabularyItem.invoke() }
+        }
+
+    @Test
+    fun `an unrevealed card that is still reviewable is not swapped`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val current = VocabularyItem(id = 1, word = "current", translation = "текущий", isNew = true)
+            val other = VocabularyItem(id = 2, word = "other", translation = "другой", isNew = false)
+            coEvery { getNextVocabularyItem.invoke() } returnsMany
+                listOf(Result.success(current), Result.success(other))
+            stubSnapshot(current)
+            coEvery { studyRepository.findIfStillReviewable(snapshotOf(current)) } returns current
+
+            val viewModel = buildViewModel()
+            advanceUntilIdle()
+
+            newTotalCountFlow.value = newTotalCountFlow.value + 1
+            advanceUntilIdle()
+
+            assertThat(viewModel.uiState.value.vocabularyItem).isEqualTo(current)
+            assertThat(viewModel.uiState.value.showAnswer).isFalse()
+            coVerify(exactly = 1) { getNextVocabularyItem.invoke() }
+        }
+
+    @Test
+    fun `a kept card picks up text edited elsewhere without hiding the answer`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val current = VocabularyItem(id = 1, word = "current", translation = "old", isNew = true)
+            val edited = current.copy(translation = "new")
+            coEvery { getNextVocabularyItem.invoke() } returns Result.success(current)
+            stubSnapshot(current)
+            coEvery { studyRepository.findIfStillReviewable(snapshotOf(current)) } returns edited
+
+            val viewModel = buildViewModel()
+            advanceUntilIdle()
+            viewModel.onToggleShowAnswer()
+
+            dueCountFlow.value = dueCountFlow.value + 1
+            advanceUntilIdle()
+
+            assertThat(viewModel.uiState.value.vocabularyItem).isEqualTo(edited)
+            assertThat(viewModel.uiState.value.showAnswer).isTrue()
+        }
+
+    @Test
+    fun `a lookup that finishes after the card was rated is ignored`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val first = VocabularyItem(id = 1, word = "first", translation = "первый", isNew = true)
+            val second = VocabularyItem(id = 2, word = "second", translation = "второй", isNew = true)
+            val third = VocabularyItem(id = 3, word = "third", translation = "третий", isNew = true)
+            val lookup = CompletableDeferred<VocabularyItem?>()
+            coEvery { getNextVocabularyItem.invoke() } returnsMany
+                listOf(Result.success(first), Result.success(second), Result.success(third))
+            coEvery { saveDifficultyRating.invoke(any(), any()) } returns Result.success(Unit)
+            stubSnapshot(first)
+            stubSnapshot(second)
+            coEvery { studyRepository.findIfStillReviewable(snapshotOf(first)) } coAnswers { lookup.await() }
+
+            val viewModel = buildViewModel()
+            advanceUntilIdle()
+            dueCountFlow.value = dueCountFlow.value + 1
+            advanceUntilIdle()
+            viewModel.onDifficultySelected(Rating.GOOD)
+            advanceUntilIdle()
+
+            lookup.complete(null)
+            advanceUntilIdle()
+
+            assertThat(viewModel.uiState.value.vocabularyItem).isEqualTo(second)
+            coVerify(exactly = 2) { getNextVocabularyItem.invoke() }
+        }
+
+    private fun snapshotOf(item: VocabularyItem) = CardSnapshot(item.id, item.direction, "", 0L)
+
+    private fun stubSnapshot(item: VocabularyItem) {
+        coEvery { studyRepository.snapshotCard(item.id, item.direction) } returns snapshotOf(item)
+    }
 
     @Test
     fun `review quota at 0 shows 0 pending reviews`() =
